@@ -1,0 +1,6 @@
+/* ============================================================
+   NO MAD CORNER — Design System · Root stylesheet
+   Single entry point. Consumers link THIS file; it pulls in the
+   rest of the system via @import.
+   ============================================================ */
+@import url('colors_and_type.css');

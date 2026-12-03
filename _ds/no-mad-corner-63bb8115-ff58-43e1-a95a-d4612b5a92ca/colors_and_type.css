@@ -1,0 +1,310 @@
+/* ============================================================
+   NO MAD CORNER — Colors & Type
+   Vintage travel-sticker aesthetic. Warm, printed, worldly.
+   ============================================================ */
+
+/* ---------- Webfonts ----------
+   BRAND FONT: Megazoid (local .otf files in /fonts/). A chunky display
+   family with four companion styles — Regular, Italic, Fill, ShadeLeft,
+   ShadeRight — evoking vintage travel-poster / show-card lettering.
+   Use these for the wordmark, display heads, and sticker moments.
+
+   Companions (Google Fonts, for long-form + UI):
+     - Oswald (700)         → compressed caps for small banners, eyebrows
+     - DM Serif Display     → warm serif pairing for editorial display
+     - Fraunces (opsz)      → body serif with optical size
+     - Space Grotesk        → UI sans (neutral companion)
+     - JetBrains Mono       → code / data
+-------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=DM+Serif+Display:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* Megazoid — the NO MAD CORNER brand display family */
+@font-face {
+  font-family: 'Megazoid';
+  src: url('fonts/Megazoid-Regular-Testing.otf') format('opentype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Megazoid';
+  src: url('fonts/Megazoid-Italic-Testing.otf') format('opentype');
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: 'Megazoid Fill';
+  src: url('fonts/Megazoid-Fill-Testing.otf') format('opentype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Megazoid Shade Left';
+  src: url('fonts/Megazoid-ShadeLeft-Testing.otf') format('opentype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Megazoid Shade Right';
+  src: url('fonts/Megazoid-ShadeRight-Testing.otf') format('opentype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+/* Roquen — secondary brand display / text face */
+@font-face {
+  font-family: 'Roquen';
+  src: url('fonts/Roquen_DEMO.otf') format('opentype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+
+:root {
+  /* =========================================================
+     COLOR — PRIMITIVES
+     Pulled directly from the sticker: the saturated sunlight
+     yellow, the printed vermillion, and the cream paper stock.
+     Values use oklch so tints stay harmonious.
+     ========================================================= */
+
+  /* Sun — the sticker's background yellow */
+  --sun-50:  #FFF7D6;
+  --sun-100: #FFEFA8;
+  --sun-200: #FDE678;
+  --sun-300: #FBD94A;
+  --sun-400: #F6C90E;   /* primary — matches the sticker yellow */
+  --sun-500: #E3B200;
+  --sun-600: #B8900A;
+  --sun-700: #8A6C0B;
+  --sun-800: #5A470A;
+
+  /* Vermillion — the sticker's printed red-orange ink */
+  --ink-50:  #FFE9DC;
+  --ink-100: #FFC9A8;
+  --ink-200: #FB9C67;
+  --ink-300: #F07436;
+  --ink-400: #D8501A;   /* primary — matches the sticker ink */
+  --ink-500: #B53A0F;
+  --ink-600: #8C2B0A;
+  --ink-700: #5E1D07;
+  --ink-800: #3A1104;
+
+  /* Paper — cream backgrounds, off-white stock */
+  --paper-0:   #FFFDF5;
+  --paper-50:  #FBF5E5;   /* default page bg */
+  --paper-100: #F4EACC;
+  --paper-200: #E9DCAA;
+  --paper-300: #D6C07A;
+
+  /* Ink / text neutrals — warm, never pure black */
+  --ink-black:    #2A1A06;   /* body text */
+  --ink-deep:     #1B1004;   /* headlines on paper */
+  --ink-muted:    #6B5230;
+  --ink-soft:     #8F7543;
+
+  /* Secondary accents — ticket-stub companions, used sparingly */
+  --stamp-green:  #2F6F4E;  /* passport-stamp green */
+  --stamp-blue:   #1E5A7A;  /* airmail blue */
+  --stamp-pink:   #D85C8C;  /* postmark pink */
+
+  /* ========== SEMANTIC TOKENS ========== */
+  --color-bg:           var(--paper-50);
+  --color-bg-alt:       var(--paper-100);
+  --color-surface:      var(--paper-0);
+  --color-surface-sun:  var(--sun-400);
+  --color-surface-ink:  var(--ink-400);
+
+  --color-fg:           var(--ink-black);
+  --color-fg-muted:     var(--ink-muted);
+  --color-fg-soft:      var(--ink-soft);
+  --color-fg-invert:    var(--paper-0);
+
+  --color-primary:      var(--ink-400);       /* vermillion — CTAs, links */
+  --color-primary-hover:var(--ink-500);
+  --color-primary-fg:   var(--paper-0);
+
+  --color-accent:       var(--sun-400);       /* sun yellow — highlights */
+  --color-accent-fg:    var(--ink-deep);
+
+  --color-border:       var(--ink-black);     /* strong printed outlines */
+  --color-border-soft:  var(--paper-300);
+  --color-rule:         color-mix(in oklab, var(--ink-black) 20%, transparent);
+
+  --color-success:      var(--stamp-green);
+  --color-info:         var(--stamp-blue);
+  --color-warning:      var(--sun-500);
+  --color-danger:       var(--ink-500);
+
+  /* =========================================================
+     TYPE
+     Logo type is a bold slab cap. We promote that into display,
+     and pair with a humanist serif for long-form + a neutral
+     grotesk for UI chrome.
+     ========================================================= */
+
+  --font-display:       'Megazoid', 'Rockwell', Georgia, serif;           /* hero, logo-ish */
+  --font-display-fill:  'Megazoid Fill', 'Megazoid', Georgia, serif;       /* solid poster head */
+  --font-display-italic:'Megazoid', Georgia, serif;                        /* italic via font-style */
+  --font-display-shade-l:'Megazoid Shade Left', 'Megazoid', Georgia, serif;/* decorative drop-shade */
+  --font-display-shade-r:'Megazoid Shade Right', 'Megazoid', Georgia, serif;
+  --font-banner:  'Oswald', 'Impact', 'Arial Narrow', sans-serif;   /* compressed caps */
+  /* Roquen is an all-caps bold sans — great for banners/eyebrows/buttons.
+     It is NOT a body face. Keep Fraunces for long-form reading. */
+  --font-banner-brand: 'Roquen', 'Oswald', 'Impact', sans-serif;
+  --font-serif:   'Fraunces', 'Iowan Old Style', 'Georgia', serif;  /* body editorial */
+  --font-serif-display: 'DM Serif Display', 'Fraunces', Georgia, serif;
+  --font-sans:    'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* Type scale — modular, slightly aggressive top end for travel-poster feel */
+  --fs-xs:   12px;
+  --fs-sm:   14px;
+  --fs-base: 16px;
+  --fs-md:   18px;
+  --fs-lg:   22px;
+  --fs-xl:   28px;
+  --fs-2xl:  36px;
+  --fs-3xl:  48px;
+  --fs-4xl:  64px;
+  --fs-5xl:  88px;
+  --fs-6xl:  120px;
+
+  --lh-tight:  1.05;   /* @kind font */
+  --lh-snug:   1.2;    /* @kind font */
+  --lh-normal: 1.45;   /* @kind font */
+  --lh-loose:  1.6;    /* @kind font */
+
+  --tracking-tight:  -0.01em;
+  --tracking-normal: 0;
+  --tracking-wide:   0.06em;
+  --tracking-xwide:  0.18em;   /* banner eyebrows, stamp-style labels */
+
+  /* =========================================================
+     SPACING / RADII / SHADOWS / MOTION
+     ========================================================= */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+  --space-9:  96px;
+  --space-10: 128px;
+
+  /* Corners — mostly crisp (printed feel). Full-round for sticker chips. */
+  --radius-none: 0;
+  --radius-sm:   2px;
+  --radius-md:   6px;
+  --radius-lg:   12px;
+  --radius-xl:   20px;
+  --radius-pill: 999px;
+  --radius-stamp: 50%;
+
+  /* Shadows — subtle, offset like a sticker lifting off paper */
+  --shadow-sticker: 2px 3px 0 rgba(42,26,6,0.9);              /* hard "stamp" offset */
+  --shadow-sticker-lg: 4px 6px 0 rgba(42,26,6,0.85);
+  --shadow-soft:    0 1px 2px rgba(42,26,6,0.08), 0 4px 12px rgba(42,26,6,0.08);
+  --shadow-lift:    0 6px 24px rgba(42,26,6,0.18);
+  --shadow-inset:   inset 0 0 0 2px var(--ink-black);         /* printed outline */
+
+  /* Borders */
+  --border-thin:  1px solid var(--color-border);
+  --border-med:   2px solid var(--color-border);
+  --border-thick: 3px solid var(--color-border);
+
+  /* Motion — unfussy; mechanical stamp/press feel */
+  --ease-out:   cubic-bezier(.2,.7,.2,1);    /* @kind other */
+  --ease-press: cubic-bezier(.3,0,.5,1);     /* @kind other */
+  --dur-fast:   120ms;                        /* @kind other */
+  --dur-med:    220ms;                        /* @kind other */
+  --dur-slow:   420ms;                        /* @kind other */
+
+  /* Grain / paper texture hook — can be overlaid via ::after */
+  --grain-opacity: 0.06;   /* @kind other */
+}
+
+/* ============================================================
+   SEMANTIC ELEMENT DEFAULTS
+   Applies if you include this stylesheet directly in a page.
+   ============================================================ */
+html, body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, .h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-5xl);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink-deep);
+  text-transform: uppercase;
+}
+h2, .h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-3xl);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink-deep);
+  text-transform: uppercase;
+}
+h3, .h3 {
+  font-family: var(--font-serif-display);
+  font-weight: 400;
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-snug);
+  color: var(--ink-deep);
+}
+h4, .h4 {
+  font-family: var(--font-banner);
+  font-weight: 700;
+  font-size: var(--fs-lg);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+p, .p {
+  font-family: var(--font-serif);
+  font-size: var(--fs-md);
+  line-height: var(--lh-loose);
+  color: var(--color-fg);
+  text-wrap: pretty;
+}
+
+small, .small {
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  color: var(--color-fg-muted);
+}
+
+.eyebrow {
+  font-family: var(--font-banner);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-xwide);
+  color: var(--color-primary);
+}
+
+.banner {
+  font-family: var(--font-banner);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+code, kbd, .mono {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+a:hover { color: var(--color-primary-hover); }

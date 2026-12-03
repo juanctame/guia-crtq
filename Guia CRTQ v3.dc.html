@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="referrer" content="no-referrer">
+  <meta name="ext-resource-dependency" content="assets/logo-sticker.png" data-resource-id="crtqLogo">
+  <meta name="ext-resource-dependency" content="assets/pattern-paper.svg" data-resource-id="crtqPapel">
+  <script src="./crtq-clave.js"></script>
+  <script src="./crtq-usuarios.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="_ds/no-mad-corner-63bb8115-ff58-43e1-a95a-d4612b5a92ca/colors_and_type.css">
+  <link rel="stylesheet" href="crtq-fuentes.css">
+  <link rel="stylesheet" href="_ds/no-mad-corner-63bb8115-ff58-43e1-a95a-d4612b5a92ca/styles.css">
+  <script src="_ds/no-mad-corner-63bb8115-ff58-43e1-a95a-d4612b5a92ca/_ds_bundle.js"></script>
+  <script src="./image-slot.js"></script>
+  <script src="./crtq-datos.js"></script>
+  <script src="./crtq-fotos.js"></script>
+  <script src="./crtq-foto-tam.js"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;background:#FBF5E5;color:#2A1A06;-webkit-font-smoothing:antialiased}
+    a{color:#D8501A;text-decoration-thickness:1.5px;text-underline-offset:3px}
+    a:hover{color:#B53A0F;text-decoration-thickness:2.5px}
+  </style>
+</helmet>
+<template id="__bundler_thumbnail" data-bg-color="#F6C90E"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#F6C90E"></rect><circle cx="50" cy="50" r="22" fill="#FBF5E5" stroke="#2A1A06" stroke-width="3"></circle><text x="50" y="57" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="700" fill="#D8501A">CR</text></svg></template>
+
+<div aria-hidden="true" style="position:fixed;inset:0;background-image:url(assets/pattern-paper.svg);opacity:.28;mix-blend-mode:multiply;pointer-events:none;z-index:60"></div>
+
+<div data-crtq-page="1" style="position:relative;min-height:100%">
+<header data-screen-label="00 Cabecera" style="position:sticky;top:0;z-index:50;background:var(--paper-50);border-bottom:2.5px solid var(--ink-black)">
+  <div style="background:var(--ink-deep);color:var(--paper-0);font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:6px 28px;display:flex;gap:18px;border-bottom:2px solid var(--ink-black);white-space:nowrap;overflow:hidden">
+    <span style="color:var(--sun-400)">Expediente abierto</span><span style="opacity:.6">·</span><span>Monterrey, N.L.</span><span style="opacity:.6">·</span><span>25°41′N 100°19′O</span><span style="opacity:.6">·</span><span>Edición 26–27</span><span style="opacity:.6">·</span><span>{{ resumen }}</span><span style="opacity:.6">·</span><span>CRTQ × NO MAD CORNER</span>
+  </div>
+  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px 28px;padding:12px 28px">
+    <a href="#portada" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink-deep);flex:0 0 auto">
+      <img data-crtq-logo="1" src="assets/logo-sticker.png" alt="NO MAD CORNER" style="width:44px;height:44px;border-radius:50%;border:2px solid var(--ink-black);box-shadow:var(--shadow-sticker);transform:rotate(-6deg);display:block">
+      <span style="font-family:var(--font-display);font-size:28px;line-height:1;text-transform:uppercase;color:var(--ink-deep)">Guia CRTQ</span>
+    </a>
+    <button onClick="{{ abrirCuenta }}" style="order:99;margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;background:{{ cuentaBg }};color:{{ cuentaFg }};border:2px solid var(--ink-black);border-radius:999px;box-shadow:var(--shadow-sticker);cursor:pointer">{{ cuentaLabel }}</button>
+    <nav style="flex:1 1 0;min-width:0;display:flex;align-items:center;gap:22px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;padding:4px 24px 4px 0;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)">
+      <a href="#rutas" style="font-family:var(--font-sans);font-size:15px;font-weight:600;color:var(--ink-400);text-decoration:none" style-hover="color:var(--ink-500)">Rutas</a>
+      <sc-for list="{{ capitulos }}" as="k" hint-placeholder-count="6">
+        <a href="#{{ k.anchor }}" style="font-family:var(--font-sans);font-size:15px;font-weight:500;color:var(--ink-black);text-decoration:none" style-hover="color:var(--ink-400)">{{ k.nombre }}</a>
+      </sc-for>
+    </nav>
+    <a href="#mapa" style="flex:0 0 auto;margin:0 4px 0 auto;display:inline-flex;align-items:center;gap:8px;font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:10px 16px;background:var(--ink-400);color:var(--paper-0);border:2px solid var(--ink-black);border-radius:999px;box-shadow:var(--shadow-sticker);text-decoration:none;white-space:nowrap" style-hover="background:var(--ink-500);color:var(--paper-0)">El mapa ↓</a>
+  </div>
+</header>
+
+<main>
+  <section id="portada" data-screen-label="01 Portada" style="background:var(--paper-200);border-bottom:2.5px solid var(--ink-black);scroll-margin-top:calc(var(--hdr, 100px) + 16px)">
+    <div style="max-width:1200px;margin:0 auto;padding:48px 28px 64px">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;font-family:var(--font-banner-brand);font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-deep)">
+        <span>Expediente CRTQ-26 · Edición 26–27</span>
+        <span>Monterrey, Nuevo León · Fichas 001–129</span>
+        <span>Archivado por CRTQ · NO MAD CORNER</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:22px;padding:12px 0;border-top:1.5px dashed var(--ink-black);border-bottom:1.5px dashed var(--ink-black);font-family:var(--font-mono);font-size:12px;color:var(--ink-deep)">
+        <span style="display:inline-flex;padding:5px 12px;border:2.5px solid var(--ink-400);color:var(--ink-400);font-family:var(--font-banner-brand);font-size:13px;letter-spacing:.2em;text-transform:uppercase;transform:rotate(-3deg)">Abierto al oficio</span>
+        <span>Clasificación: guía de campo</span>
+        <span>Expedientes: 13</span>
+        <span style="display:inline-flex;align-items:center;gap:6px">Responsable: <span aria-hidden="true" style="display:inline-block;width:96px;height:12px;background:var(--ink-black)"></span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px">Revisión previa: <span aria-hidden="true" style="display:inline-block;width:64px;height:12px;background:var(--ink-black)"></span></span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 40px;margin-top:32px">
+        <h1 style="margin:0;padding-bottom:.4em;flex:0 1 auto;font-weight:400;font-size:clamp(96px,18vw,236px);line-height:.84;letter-spacing:-.02em;text-transform:uppercase">
+          <span style="position:relative;display:block">
+            <span aria-hidden="true" style="font-family:var(--font-display-shade-r);color:var(--ink-deep)">Guia</span>
+            <span style="position:absolute;left:0;top:0;font-family:var(--font-display);color:var(--ink-400)">Guia</span>
+          </span>
+          <span style="position:relative;display:block">
+            <span aria-hidden="true" style="font-family:var(--font-display-shade-r);color:var(--ink-deep)">CRTQ</span>
+            <span style="position:absolute;left:0;top:0;font-family:var(--font-display);color:var(--ink-400)">CRTQ</span>
+          </span>
+        </h1>
+        <div style="flex:0 0 auto;width:clamp(120px,17vw,210px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:3px solid var(--ink-black);box-shadow:var(--shadow-sticker-lg);transform:rotate(-8deg);background:var(--sun-400);margin-bottom:12px">
+          <img src="assets/logo-sticker.png" alt="NO MAD CORNER" style="width:100%;height:100%;display:block;transform:scale(1.14)">
+        </div>
+      </div>
+      <p style="margin:0;max-width:900px;font-family:var(--font-serif-display);font-style:italic;font-size:clamp(30px,4.4vw,56px);line-height:1.02;color:var(--ink-deep)">Los lugares a los que volvemos.</p>
+      <div style="height:2.5px;background:var(--ink-black);margin:40px 0 32px"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start">
+        <div style="flex:1 1 340px;min-width:0">
+          <p style="margin:0;max-width:520px;font-family:var(--font-serif);font-size:21px;line-height:1.5;color:var(--ink-deep);text-wrap:pretty">Ciento veintinueve lugares de Monterrey en trece capítulos, del primer café al último trago. La hizo CRTQ, la app de NO MAD CORNER, para la gente de la industria y para quien come como si fuera de ella.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px">
+            <a href="#mapa" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:13px 22px;background:var(--ink-400);color:var(--paper-0);border:2px solid var(--ink-black);border-radius:999px;box-shadow:var(--shadow-sticker);text-decoration:none" style-hover="background:var(--ink-500);color:var(--paper-0)">Abrir el mapa →</a>
+            <a href="#rutas" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:13px 22px;background:var(--paper-0);color:var(--ink-deep);border:2px solid var(--ink-black);border-radius:999px;box-shadow:var(--shadow-sticker);text-decoration:none" style-hover="background:var(--sun-200);color:var(--ink-deep)">Las siete rutas</a>
+          </div>
+          <sc-if value="{{ notas }}" hint-placeholder-val="{{ true }}">
+            <div style="margin-top:28px;display:inline-flex;padding:6px 12px;border:1.5px dashed var(--ink-black);font-family:var(--font-mono);font-size:12px;color:var(--ink-deep)">Estado de la edición: {{ estadoEdicion }}</div>
+          </sc-if>
+        </div>
+        <div style="flex:1.4 1 460px;min-width:0">
+          <div style="padding-bottom:10px;border-bottom:2px solid var(--ink-black);font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-deep)">Índice del expediente</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));column-gap:28px">
+            <sc-for list="{{ capitulos }}" as="k" hint-placeholder-count="13">
+              <a href="#{{ k.anchor }}" style="display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 4px;border-bottom:1.5px dashed var(--ink-black);text-decoration:none;color:var(--ink-deep)" style-hover="background:var(--paper-0);color:var(--ink-deep)">
+                <span style="font-family:var(--font-mono);font-size:12px">{{ k.num }}</span>
+                <span style="display:flex;align-items:center;gap:10px;min-width:0">
+                  <span style="flex:0 0 auto;min-width:40px;padding:3px 6px;text-align:center;font-family:var(--font-mono);font-size:11px;line-height:1.2;background:{{ k.hex }};color:{{ k.tinta }};border:1.5px solid var(--ink-black)">{{ k.codigo }}</span>
+                  <span style="font-family:var(--font-display);font-size:22px;line-height:1;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ k.nombre }}</span>
+                </span>
+                <span style="font-family:var(--font-mono);font-size:11px">{{ k.lugares.length }}</span>
+              </a>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-elegimos" data-screen-label="02 Cómo elegimos" style="background:var(--paper-50);border-bottom:2.5px solid var(--ink-black);padding:88px 0;scroll-margin-top:calc(var(--hdr, 100px) + 16px)">
+    <div style="max-width:1200px;margin:0 auto;padding:0 28px">
+      <div style="font-family:var(--font-banner-brand);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-400)">Cómo elegimos</div>
+      <div style="display:flex;flex-wrap:wrap;gap:40px 72px;margin-top:20px;align-items:flex-start">
+        <h2 style="flex:1 1 340px;margin:0;font-family:var(--font-display);font-weight:400;font-size:clamp(56px,8vw,104px);line-height:.9;letter-spacing:-.02em;text-transform:uppercase;color:var(--ink-deep)">Manos,<br><span style="font-family:var(--font-serif-display);font-style:italic;text-transform:none;letter-spacing:-.01em;color:var(--ink-400)">memoria,</span><br>lugar.</h2>
+        <div style="flex:1.3 1 420px;min-width:0">
+          <p style="margin:0;font-family:var(--font-serif);font-size:21px;line-height:1.55;color:var(--ink-black);text-wrap:pretty">No es un ranking. No hay estrellas, puntajes ni “los diez mejores”. Es la lista de los lugares a los que volvemos, y a los que llevaríamos a cualquiera del oficio que llega a Monterrey por primera vez.</p>
+          <p style="margin:18px 0 0;font-family:var(--font-serif);font-size:21px;line-height:1.55;color:var(--ink-black);text-wrap:pretty">Cada uno entró por las mismas tres razones:</p>
+          <div style="margin-top:24px;border-top:2px solid var(--ink-black)">
+            <div style="display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1.5px dashed var(--ink-black)">
+              <span style="font-family:var(--font-display);font-size:44px;line-height:.9;color:var(--ink-400)">01</span>
+              <div>
+                <div style="font-family:var(--font-banner-brand);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-deep)">Las manos</div>
+                <div style="margin-top:4px;font-family:var(--font-serif);font-size:18px;line-height:1.5;color:var(--ink-black)">Alguien cocina ahí todos los días, y sabemos cómo se llama.</div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1.5px dashed var(--ink-black)">
+              <span style="font-family:var(--font-display);font-size:44px;line-height:.9;color:var(--ink-400)">02</span>
+              <div>
+                <div style="font-family:var(--font-banner-brand);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-deep)">La memoria</div>
+                <div style="margin-top:4px;font-family:var(--font-serif);font-size:18px;line-height:1.5;color:var(--ink-black)">Lleva años haciendo lo mismo, y cada año un poco mejor. O acaba de abrir y ya nos hizo volver.</div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1.5px dashed var(--ink-black)">
+              <span style="font-family:var(--font-display);font-size:44px;line-height:.9;color:var(--ink-400)">03</span>
+              <div>
+                <div style="font-family:var(--font-banner-brand);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-deep)">El lugar</div>
+                <div style="margin-top:4px;font-family:var(--font-serif);font-size:18px;line-height:1.5;color:var(--ink-black)">No podría existir en otra ciudad.</div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:28px;font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-muted)">— CRTQ · NO MAD CORNER · Monterrey, 2026–27</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mapa" data-screen-label="03 El mapa" style="background:var(--ink-deep);border-bottom:2.5px solid var(--ink-black);padding:80px 0 72px;scroll-margin-top:calc(var(--hdr, 100px) + 16px)">
+    <div style="max-width:1200px;margin:0 auto;padding:0 28px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px">
+        <div>
+          <div style="font-family:var(--font-banner-brand);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--sun-400)">El mapa</div>
+          <h2 style="margin:10px 0 0;font-family:var(--font-display);font-weight:400;font-size:clamp(52px,8vw,100px);line-height:.9;letter-spacing:-.02em;text-transform:uppercase;color:var(--paper-0)">De esquina<br>a esquina.</h2>
+        </div>
+        <p style="margin:0;max-width:400px;font-family:var(--font-serif);font-size:20px;line-height:1.5;color:var(--paper-0);text-wrap:pretty">Filtra por capítulo o por una de las rutas. Toca un punto y la ficha completa está a un clic.</p>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:36px 0 0">
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="8">
+          <button onClick="{{ c.onClick }}" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;border-radius:999px;border:2px solid var(--ink-black);cursor:pointer;background:{{ c.bg }};color:{{ c.fg }};box-shadow:{{ c.sombra }}">
+            <sc-if value="{{ c.punto }}" hint-placeholder-val="{{ false }}"><span style="width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink-black);background:{{ c.punto }}"></span></sc-if>
+            <span>{{ c.label }}</span>
+            <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:0;opacity:.75">{{ c.count }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 20px">
+        <sc-if value="{{ abiertoActivo }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ abiertoChip.onClick }}" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;border-radius:999px;border:2px solid var(--ink-black);cursor:pointer;background:{{ abiertoChip.bg }};color:{{ abiertoChip.fg }};box-shadow:{{ abiertoChip.sombra }}">
+          <span style="width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink-black);background:var(--stamp-green)"></span>
+          <span>Abierto ahora</span>
+        </button>
+        <span style="width:2px;height:28px;background:var(--ink-black);margin:0 6px"></span>
+        </sc-if>
+        <span style="font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--paper-0)">Rutas</span>
+        <sc-for list="{{ rutasChips }}" as="r" hint-placeholder-count="7">
+          <button onClick="{{ r.onClick }}" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;border-radius:999px;border:2px solid var(--ink-black);cursor:pointer;background:{{ r.bg }};color:{{ r.fg }};box-shadow:{{ r.sombra }}">
+            <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:0;opacity:.75">{{ r.codigo }}</span>
+            <span>{{ r.nombre }}</span>
+          </button>
+        </sc-for>
+      </div>
+
+      <div style="display:flex;flex-direction:row-reverse;flex-wrap:wrap;gap:24px;align-items:stretch">
+        <div style="flex:1 1 560px;min-width:0;position:relative;height:clamp(440px,64vh,660px);border:2.5px solid var(--ink-black);box-shadow:var(--shadow-sticker-lg);background:var(--paper-100);overflow:hidden">
+          <iframe ref="{{ mapRef }}" data-crtq-map="1" src="Mapa%20CRTQ%20v3.html" title="Mapa de GUIA CRTQ" style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block"></iframe>
+        </div>
+        <div style="flex:1 1 320px;min-width:0;height:clamp(440px,64vh,660px);display:flex;flex-direction:column;background:var(--paper-0);border:2.5px solid var(--ink-black);box-shadow:var(--shadow-sticker-lg)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:2px solid var(--ink-black);font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-deep)">
+            <span>{{ listaTitulo }}</span>
+            <sc-if value="{{ enRuta }}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{ salirRuta }}" style="font-family:var(--font-banner-brand);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:4px 10px;background:var(--paper-0);color:var(--ink-deep);border:1.5px solid var(--ink-black);border-radius:999px;cursor:pointer" style-hover="background:var(--sun-200)">Quitar ruta ×</button>
+            </sc-if>
+            <span style="font-family:var(--font-mono);letter-spacing:0">{{ listaCuenta }}</span>
+          </div>
+          <div ref="{{ listRef }}" style="flex:1 1 auto;min-height:0;overflow:auto;position:relative">
+            <sc-for list="{{ lista }}" as="l" hint-placeholder-count="8">
+              <div id="fila-{{ l.id }}" onClick="{{ l.onClick }}" onMouseEnter="{{ l.onEnter }}" onMouseLeave="{{ l.onLeave }}" style="display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;border-bottom:1.5px dashed var(--color-rule);cursor:{{ l.cursor }};background:{{ l.fondo }}">
+                <span style="width:36px;height:36px;border-radius:50%;background:{{ l.hex }};color:{{ l.tinta }};border:2px solid var(--ink-black);box-shadow:var(--shadow-sticker);display:flex;align-items:center;justify-content:center;font-family:var(--font-banner-brand);font-size:12px;line-height:1;transform:rotate(-6deg)">{{ l.badge }}</span>
+                <span style="display:block;min-width:0">
+                  <span style="display:block;font-family:var(--font-serif-display);font-size:20px;line-height:1.1;color:var(--ink-deep)">{{ l.nombre }}</span>
+                  <span style="display:block;margin-top:4px;font-family:var(--font-banner-brand);font-size:10px;letter-spacing:.14em;line-height:1.5;text-transform:uppercase;color:var(--ink-muted)">{{ l.meta }}</span>
+                </span>
+                <a href="{{ l.href }}" style="font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-400);text-decoration:none;white-space:nowrap" style-hover="color:var(--ink-500)">Leer →</a>
+              </div>
+            </sc-for>
+            <sc-if value="{{ listaVacia }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:28px 18px;font-family:var(--font-serif);font-style:italic;font-size:17px;line-height:1.5;color:var(--ink-muted)">{{ vacioTexto }}</div>
+            </sc-if>
+            <sc-if value="{{ hayNota }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:14px 16px 18px;font-family:var(--font-mono);font-size:11px;line-height:1.55;color:var(--ink-muted)">{{ listaNota }}</div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:22px;font-family:var(--font-mono);font-size:12px;color:var(--paper-0)">
+        <sc-for list="{{ capitulos }}" as="k" hint-placeholder-count="13">
+          <span style="display:inline-flex;align-items:center;gap:7px"><span style="min-width:36px;padding:2px 5px;text-align:center;font-size:10.5px;background:{{ k.hex }};color:{{ k.tinta }};border:1.5px solid var(--paper-0)">{{ k.codigo }}</span>{{ k.nombre }}</span>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--paper-0);font-family:var(--font-mono);font-size:12px;color:var(--paper-0)">
+        <span>Punto en el pin = momento:</span>
+        <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;border:1.5px solid var(--paper-0);background:var(--sun-400)"></span>Mañana</span>
+        <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;border:1.5px solid var(--paper-0);background:var(--ink-400)"></span>Mesa</span>
+        <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;border:1.5px solid var(--paper-0);background:var(--ink-black)"></span>Noche</span>
+        <span>POR PERSONA · $ &lt;$300 · $$ $300–700 · $$$ $700–1,500 · $$$$ +$1,500 MXN</span>
+      </div>
+    </div>
+  </section>
+  <section id="rutas" data-screen-label="04 Rutas" style="background:var(--paper-50);border-bottom:2.5px solid var(--ink-black);padding:88px 0 96px;scroll-margin-top:calc(var(--hdr, 100px) + 16px)">
+    <div style="max-width:1200px;margin:0 auto;padding:0 28px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px">
+        <div>
+          <div style="font-family:var(--font-banner-brand);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-400)">Las rutas</div>
+          <h2 style="margin:10px 0 0;font-family:var(--font-display);font-weight:400;font-size:clamp(52px,8vw,100px);line-height:.9;letter-spacing:-.02em;text-transform:uppercase;color:var(--ink-deep)">Siete días<br>distintos.</h2>
+        </div>
+        <p style="margin:0;max-width:420px;font-family:var(--font-serif);font-size:20px;line-height:1.5;color:var(--ink-black);text-wrap:pretty">Paradas en orden, con hora de llegada. Si el día ya está armado, solo falta ir.</p>
+      </div>
+      <sc-if value="{{ notas }}" hint-placeholder-val="{{ true }}">
+        <div style="margin-top:24px;display:inline-flex;padding:6px 12px;border:1.5px dashed var(--ink-black);font-family:var(--font-mono);font-size:12px;line-height:1.5;color:var(--ink-deep)">Borradores: paradas sugeridas de la lista. Ajústenlas en crtq-datos.js → rutas.</div>
+      </sc-if>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));gap:56px 48px;margin-top:48px">
+        <sc-for list="{{ rutas }}" as="r" hint-placeholder-count="4">
+          <article id="{{ r.anchor }}" style="min-width:0;scroll-margin-top:calc(var(--hdr, 100px) + 16px)">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:10px;border-bottom:2px solid var(--ink-black)">
+              <span style="font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-400)">{{ r.num }}</span>
+              <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted)">{{ r.fecha }}</span>
+            </div>
+            <h3 style="margin:16px 0 0;font-family:var(--font-display);font-weight:400;font-size:clamp(34px,4vw,48px);line-height:.92;text-transform:uppercase;color:var(--ink-deep)">{{ r.nombre }}</h3>
+            <p style="margin:8px 0 0;font-family:var(--font-serif-display);font-style:italic;font-size:24px;line-height:1.15;color:var(--ink-400)">{{ r.lema }}</p>
+            <div style="margin-top:20px;overflow:hidden">
+              <x-import component-from-global-scope="NOMADCORNER_63bb81.Ticket" dc-props="{{ r.ticket }}" hint-size="100%,112px"></x-import>
+            </div>
+            <ol style="list-style:none;margin:20px 0 0;padding:0">
+              <sc-for list="{{ r.paradas }}" as="s" hint-placeholder-count="3">
+                <li style="display:grid;grid-template-columns:34px 92px minmax(0,1fr);gap:12px;align-items:center;padding:11px 0;border-bottom:1.5px dashed var(--color-rule)">
+                  <span style="width:30px;height:30px;border-radius:50%;background:{{ s.hex }};color:{{ s.tinta }};border:2px solid var(--ink-black);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:14px;line-height:1">{{ s.j }}</span>
+                  <span style="font-family:var(--font-mono);font-size:13px;color:var(--ink-deep)">{{ s.hora }}</span>
+                  <span style="min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px">
+                    <a href="{{ s.href }}" style="font-family:var(--font-serif-display);font-size:21px;line-height:1.1;color:var(--ink-deep);text-decoration:none" style-hover="color:var(--ink-400)">{{ s.nombre }}</a>
+                    <span style="font-family:var(--font-banner-brand);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-muted)">{{ s.cat }}</span>
+                    <sc-if value="{{ s.falta }}" hint-placeholder-val="{{ false }}"><span style="font-family:var(--font-mono);font-size:10px;color:var(--ink-muted);border:1px dashed var(--ink-muted);padding:1px 6px">por ubicar</span></sc-if>
+                  </span>
+                </li>
+              </sc-for>
+            </ol>
+            <button onClick="{{ r.verEnMapa }}" style="margin-top:18px;display:inline-flex;align-items:center;gap:8px;font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:11px 16px;background:var(--ink-400);color:var(--paper-0);border:2px solid var(--ink-black);border-radius:999px;box-shadow:var(--shadow-sticker);cursor:pointer" style-hover="background:var(--ink-500)" style-active="transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(42,26,6,.9)">Ver la ruta en el mapa ↑</button>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+  <sc-for list="{{ capitulos }}" as="cap" hint-placeholder-count="2">
+    <section id="{{ cap.anchor }}" data-screen-label="{{ cap.screen }}" style="border-bottom:2.5px solid var(--ink-black);scroll-margin-top:calc(var(--hdr, 100px) + 16px)">
+      <div style="background:var(--paper-50);border-bottom:2.5px solid var(--ink-black);border-left:14px solid {{ cap.hex }};padding:0 0 60px">
+        <div style="max-width:1200px;margin:0 auto;padding:0 28px;display:flex;align-items:flex-start;gap:16px">
+          <div style="display:inline-flex;align-items:center;gap:14px;padding:11px 20px 10px;background:{{ cap.hex }};color:{{ cap.tinta }};border:2.5px solid var(--ink-black);border-top:0;border-radius:0 0 10px 10px;font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap">
+            <span style="font-family:var(--font-mono);font-size:13px;letter-spacing:0">{{ cap.codigo }}</span><span>Expediente {{ cap.num }}</span>
+          </div>
+          <span style="margin-left:auto;padding-top:12px;font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);text-align:right">{{ cap.rango }}</span>
+        </div>
+        <div style="max-width:1200px;margin:0 auto;padding:40px 28px 0;display:flex;flex-wrap:wrap;align-items:center;gap:36px 56px">
+          <div style="flex:1 1 460px;min-width:0">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px">
+              <div aria-hidden="true" style="flex:0 0 auto;width:118px;height:118px;border-radius:50%;border:3px solid {{ cap.hex }};color:{{ cap.hex }};display:flex;align-items:center;justify-content:center;transform:rotate(-7deg)">
+                <div style="width:100px;height:100px;border-radius:50%;border:1.5px dashed {{ cap.hex }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;font-family:var(--font-banner-brand);font-size:9.5px;letter-spacing:.14em;line-height:1.2;text-transform:uppercase">
+                  <span>Archivado</span><span style="font-family:var(--font-display);font-size:30px;line-height:1;letter-spacing:0">{{ cap.num }}</span><span>MTY · 26–27</span>
+                </div>
+              </div>
+              <div style="font-family:var(--font-banner-brand);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-deep)">{{ cap.eyebrow }}</div>
+            </div>
+            <h2 style="margin:24px 0 0;font-family:var(--font-display);font-weight:400;font-size:clamp(44px,7vw,84px);line-height:.88;letter-spacing:-.02em;text-transform:uppercase;color:{{ cap.titulo }};overflow-wrap:break-word" data-edit="cat:{{ cap.id }}:nombre">{{ cap.nombre }}</h2>
+            <p style="margin:16px 0 0;font-family:var(--font-serif-display);font-style:italic;font-size:clamp(24px,3vw,36px);line-height:1.12;color:{{ cap.texto }}" data-edit="cat:{{ cap.id }}:lema">{{ cap.lema }}</p>
+            <p style="margin:20px 0 0;max-width:560px;font-family:var(--font-serif);font-size:20px;line-height:1.55;color:{{ cap.texto }};text-wrap:pretty" data-edit="cat:{{ cap.id }}:intro">{{ cap.intro }}</p>
+            <sc-if value="{{ cap.tieneDato }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:20px;max-width:560px;display:flex;gap:12px;align-items:baseline;padding-top:14px;border-top:1.5px dashed {{ cap.texto }}">
+                <span style="flex:0 0 auto;font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:3px 8px;background:var(--paper-0);color:var(--ink-deep);border:1.5px solid var(--ink-black)">Dato</span>
+                <p style="margin:0;font-family:var(--font-serif);font-style:italic;font-size:17px;line-height:1.5;color:{{ cap.texto }};text-wrap:pretty" data-edit="cat:{{ cap.id }}:dato">{{ cap.dato }}</p>
+              </div>
+            </sc-if>
+            <sc-if value="{{ cap.tieneNotaInterna }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:14px;max-width:560px;padding:10px 12px;border:1.5px dashed {{ cap.texto }};font-family:var(--font-mono);font-size:12px;line-height:1.55;color:{{ cap.texto }}">Nota editorial · {{ cap.notaInterna }}</div>
+            </sc-if>
+          </div>
+          <div style="flex:1 1 320px;min-width:0;max-width:460px">
+            <div style="position:relative;aspect-ratio:4/3;border:2.5px solid var(--ink-black);box-shadow:var(--shadow-sticker-lg);background:var(--paper-100)">
+              <image-slot id="{{ cap.fotoId }}" shape="rect" placeholder="{{ cap.fotoTexto }}" src="{{ cap.fotoSrc }}" credit="{{ cap.fotoCredito }}" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:var(--paper-50);border-left:14px solid {{ cap.hex }};padding:36px 0 80px">
+        <div style="max-width:1200px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:32px 28px;align-items:start">
+          <sc-for list="{{ cap.lugares }}" as="f" hint-placeholder-count="4">
+            <article id="{{ f.anchor }}" data-screen-label="{{ f.screen }}" style="min-width:0;background:var(--paper-0);border:2px solid var(--ink-black);box-shadow:var(--shadow-sticker);scroll-margin-top:calc(var(--hdr, 100px) + 16px)">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 12px;border-bottom:2px solid var(--ink-black);background:{{ f.hex }};color:{{ f.tinta }};font-family:var(--font-mono);font-size:12px;line-height:1.3">
+                <span style="font-weight:700;letter-spacing:.04em">{{ f.folio }}</span>
+                <span>· {{ f.cat }}</span>
+                <sc-if value="{{ f.esFavorito }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:5px;padding:2px 9px;background:var(--sun-400);color:var(--ink-deep);border:1.5px solid var(--ink-black);border-radius:999px;font-family:var(--font-banner-brand);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase">★ Favorito CRTQ</span></sc-if>
+                <span style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:2px 8px;background:var(--paper-0);color:var(--ink-deep);border:1.5px solid var(--ink-black);border-radius:999px;font-size:10.5px"><span style="width:8px;height:8px;border-radius:50%;border:1px solid var(--ink-black);background:{{ f.momentoHex }}"></span>{{ f.momento }}</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap">
+              <div style="flex:1 1 300px;min-width:0;padding:16px">
+                <div style="position:relative;aspect-ratio:16/10;margin-bottom:18px;border:2px solid var(--ink-black);box-shadow:var(--shadow-sticker);background:var(--paper-100)">
+                  <image-slot id="{{ f.fotoId }}" shape="rect" placeholder="{{ f.fotoTexto }}" src="{{ f.fotoSrc }}" credit="{{ f.fotoCredito }}" credit-href="{{ f.fotoHref }}" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
+                  <sc-if value="{{ f.admin }}" hint-placeholder-val="{{ false }}">
+                    <div style="position:absolute;top:10px;right:10px;z-index:3;display:flex;gap:6px">
+                      <button onClick="{{ f.cambiarFoto }}" style="font-family:var(--font-banner-brand);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;background:var(--sun-400);color:var(--ink-deep);border:2px solid var(--ink-black);border-radius:999px;box-shadow:var(--shadow-sticker);cursor:pointer">↑ Cambiar foto</button>
+                      <sc-if value="{{ f.fotoPropia }}" hint-placeholder-val="{{ false }}"><button onClick="{{ f.quitarFoto }}" style="font-family:var(--font-banner-brand);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;background:var(--paper-0);color:var(--ink-400);border:2px solid var(--ink-black);border-radius:999px;cursor:pointer">Quitar</button></sc-if>
+                    </div>
+                  </sc-if>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+                  <h3 style="margin:0;min-width:0;font-family:var(--font-display);font-weight:400;font-size:clamp(28px,3.2vw,38px);line-height:.95;text-transform:uppercase;color:var(--ink-deep);overflow-wrap:anywhere" data-edit="lugar:{{ f.id }}:nombre">{{ f.nombre }}</h3>
+                  <span style="flex:0 0 auto;font-family:var(--font-banner-brand);font-size:14px;letter-spacing:.1em;color:var(--ink-deep)">{{ f.precio }}</span>
+                </div>
+                <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 14px;font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.14em;line-height:1.5;text-transform:uppercase;color:var(--ink-muted)">
+                  <span data-edit="lugar:{{ f.id }}:barrio">{{ f.barrio }}</span>
+                  <sc-if value="{{ f.estado }}" hint-placeholder-val="{{ false }}"><span style="color:{{ f.estadoColor }}">{{ f.estado }}</span></sc-if>
+                </div>
+                <sc-if value="{{ f.investigado }}" hint-placeholder-val="{{ true }}">
+                  <p style="margin:12px 0 0;font-family:var(--font-serif);font-style:italic;font-size:19px;line-height:1.45;color:var(--ink-black);text-wrap:pretty" data-edit="lugar:{{ f.id }}:deck">{{ f.deck }}</p>
+                </sc-if>
+                <sc-if value="{{ f.verMotivo }}" hint-placeholder-val="{{ true }}">
+                  <div style="margin-top:14px;padding-top:10px;border-top:1.5px dashed var(--color-rule);font-family:var(--font-mono);font-size:12.5px;line-height:1.6;color:var(--ink-deep)">
+                    <span style="font-weight:700;letter-spacing:.08em;text-transform:uppercase">Motivo de archivo:</span>
+                    <sc-if value="{{ f.tieneMotivo }}" hint-placeholder-val="{{ false }}"><span data-edit="lugar:{{ f.id }}:motivo"> {{ f.motivo }}</span></sc-if>
+                    <sc-if value="{{ f.motivoSlot }}" hint-placeholder-val="{{ true }}"><span data-edit="lugar:{{ f.id }}:motivo" data-vacio="1" style="display:inline-block;margin-left:6px;padding:1px 8px;border:1.5px dashed var(--ink-muted);color:var(--ink-muted)">[ por redactar · equipo ]</span></sc-if>
+                  </div>
+                </sc-if>
+                <div style="margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-family:var(--font-mono);font-size:11px;color:var(--ink-muted)">
+                  <span style="display:inline-flex;align-items:center;gap:6px">Archivó: <span aria-hidden="true" style="display:inline-block;width:72px;height:10px;background:var(--ink-black)"></span></span>
+                  <span style="display:inline-flex;align-items:center;gap:6px">Visita previa: <span aria-hidden="true" style="display:inline-block;width:52px;height:10px;background:var(--ink-black)"></span></span>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px">
+                  <sc-if value="{{ f.logueado }}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{ f.toggleVisitado }}" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;background:{{ f.visBg }};color:{{ f.visFg }};border:2px solid var(--ink-black);border-radius:999px;box-shadow:var(--shadow-sticker);cursor:pointer">{{ f.visLabel }}</button>
+                  </sc-if>
+                  <sc-if value="{{ f.admin }}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{ f.toggleFavorito }}" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;background:{{ f.favBg }};color:var(--ink-deep);border:2px solid var(--ink-black);border-radius:999px;box-shadow:var(--shadow-sticker);cursor:pointer">{{ f.favLabel }}</button>
+                  </sc-if>
+                  <a href="{{ f.href }}" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;background:var(--ink-400);color:var(--paper-0);border:2px solid var(--ink-black);border-radius:999px;box-shadow:var(--shadow-sticker);text-decoration:none" style-hover="background:var(--ink-500);color:var(--paper-0)">Leer la ficha →</a>
+                  <sc-if value="{{ f.ubicado }}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{ f.verEnMapa }}" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;background:var(--paper-0);color:var(--ink-deep);border:2px solid var(--ink-black);border-radius:999px;box-shadow:var(--shadow-sticker);cursor:pointer" style-hover="background:var(--sun-200)">Ver en el mapa ↑</button>
+                  </sc-if>
+                  <sc-if value="{{ f.noUbicado }}" hint-placeholder-val="{{ false }}">
+                    <a href="{{ f.maps }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;background:var(--paper-0);color:var(--ink-deep);border:2px solid var(--ink-black);border-radius:999px;box-shadow:var(--shadow-sticker);text-decoration:none" style-hover="background:var(--sun-200);color:var(--ink-deep)">Buscar en Maps ↗</a>
+                  </sc-if>
+                  <sc-if value="{{ f.pendiente }}" hint-placeholder-val="{{ false }}">
+                    <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);border:1.5px dashed var(--ink-muted);padding:4px 8px">Por investigar</span>
+                  </sc-if>
+                  <sc-if value="{{ f.porVerificar }}" hint-placeholder-val="{{ false }}">
+                    <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);border:1.5px dashed var(--ink-muted);padding:4px 8px">{{ f.porVerificar }}</span>
+                  </sc-if>
+                </div>
+                <sc-if value="{{ f.tieneCruces }}" hint-placeholder-val="{{ true }}">
+                  <div style="margin-top:16px;padding-top:10px;border-top:1.5px dashed var(--color-rule);display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--font-mono);font-size:11.5px;line-height:1.5;color:var(--ink-deep)">
+                    <span style="font-weight:700;letter-spacing:.08em;text-transform:uppercase">Ver también:</span>
+                    <sc-for list="{{ f.cruces }}" as="x" hint-placeholder-count="3">
+                      <a href="{{ x.href }}" style="color:var(--ink-deep);text-decoration:none;display:inline-flex;gap:6px" style-hover="color:var(--ink-400)"><span style="color:{{ x.hex }};font-weight:700">{{ x.folio }}</span><span style="text-decoration:underline;text-underline-offset:2px">{{ x.nombre }}</span></a>
+                    </sc-for>
+                  </div>
+                </sc-if>
+              </div>
+              <sc-if value="{{ f.verMargenU }}" hint-placeholder-val="{{ true }}">
+                <aside style="flex:0 1 180px;min-width:160px;padding:16px 14px;border-left:1.5px dashed var(--ink-black);background:var(--paper-50);font-family:var(--font-mono);font-size:11.5px;line-height:1.6;color:var(--ink-deep)">
+                  <div style="font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px">Notas al margen</div>
+                  <sc-for list="{{ f.notasMargen }}" as="nm" hint-placeholder-count="0"><p style="margin:8px 0 0">— {{ nm.t }}</p></sc-for>
+                  <sc-for list="{{ f.misNotas }}" as="mn" hint-placeholder-count="0"><div style="margin-top:8px;padding:6px 8px;background:var(--paper-0);border:1.5px solid var(--ink-black)"><div style="font-size:9.5px;color:var(--ink-muted)">{{ mn.f }} · tu nota</div><div style="margin-top:2px;white-space:pre-wrap">{{ mn.t }}</div><button onClick="{{ mn.borrar }}" style="margin-top:4px;padding:0;border:0;background:none;color:var(--ink-400);font-family:inherit;font-size:10.5px;cursor:pointer">Borrar</button></div></sc-for>
+                  <sc-if value="{{ f.logueado }}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px;display:flex;flex-direction:column;gap:6px"><textarea id="{{ f.notaId }}" rows="3" placeholder="Escribe tu nota…" style="width:100%;box-sizing:border-box;resize:vertical;padding:6px 8px;font-family:var(--font-mono);font-size:11.5px;line-height:1.5;border:1.5px solid var(--ink-black);border-radius:4px;background:var(--paper-0);color:var(--ink-deep)"></textarea><button onClick="{{ f.agregarNota }}" style="align-self:flex-start;font-family:var(--font-banner-brand);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;background:var(--ink-400);color:var(--paper-0);border:2px solid var(--ink-black);border-radius:999px;cursor:pointer">Anotar</button></div></sc-if>
+                  <sc-if value="{{ f.margenSlotU }}" hint-placeholder-val="{{ true }}"><div style="margin-top:8px;padding:8px;border:1.5px dashed var(--ink-muted);color:var(--ink-muted)">[ notas del equipo ]</div></sc-if>
+                </aside>
+              </sc-if>
+              </div>
+            </article>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+  </sc-for>
+
+  <section id="fuentes" data-screen-label="Fuentes" style="background:var(--paper-0);border-top:2.5px solid var(--ink-black);padding:80px 0;scroll-margin-top:calc(var(--hdr, 100px) + 16px)">
+    <div style="max-width:1200px;margin:0 auto;padding:0 28px">
+      <div style="font-family:var(--font-banner-brand);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-400)">Archivo de consulta</div>
+      <h2 style="margin:12px 0 0;font-family:var(--font-display);font-weight:400;font-size:clamp(40px,6vw,72px);line-height:.9;text-transform:uppercase;color:var(--ink-deep)">Fuentes</h2>
+      <p style="margin:14px 0 0;max-width:620px;font-family:var(--font-serif);font-size:17px;line-height:1.55;color:var(--ink-black)">Prensa, guías y sitios que consultamos para armar cada expediente.</p>
+      <div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:28px 40px">
+        <sc-for list="{{ fuentesTodas }}" as="g" hint-placeholder-count="6">
+          <div style="min-width:0;border-top:2px solid var(--ink-black);padding-top:12px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="padding:2px 7px;font-family:var(--font-mono);font-size:11px;background:{{ g.hex }};color:{{ g.tinta }};border:1.5px solid var(--ink-black)">{{ g.codigo }}</span>
+              <span style="font-family:var(--font-display);font-size:20px;line-height:1;text-transform:uppercase;color:var(--ink-deep)">{{ g.nombre }}</span>
+            </div>
+            <ul style="margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px;font-family:var(--font-mono);font-size:12px;line-height:1.45">
+              <sc-for list="{{ g.fuentes }}" as="x" hint-placeholder-count="4"><li><a href="{{ x.url }}" target="_blank" rel="noopener" style="color:var(--ink-deep);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere" style-hover="color:var(--ink-400)">{{ x.t }}</a></li></sc-for>
+            </ul>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Fin" style="background:var(--paper-50);padding:96px 28px">
+    <div style="max-width:720px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center">
+      <div style="width:108px;height:108px;border-radius:50%;overflow:hidden;border:2.5px solid var(--ink-black);box-shadow:var(--shadow-sticker-lg);transform:rotate(6deg);background:var(--sun-400)">
+        <img src="assets/logo-sticker.png" alt="NO MAD CORNER" style="width:100%;height:100%;display:block;transform:scale(1.14)">
+      </div>
+      <div style="margin-top:8px;font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-400)">Fin de la edición</div>
+      <div style="font-family:var(--font-display);font-size:clamp(44px,6vw,72px);line-height:.92;text-transform:uppercase;color:var(--ink-deep)">Guia CRTQ<br>26–27</div>
+      <p style="margin:0;font-family:var(--font-serif);font-style:italic;font-size:19px;line-height:1.5;color:var(--ink-muted)">Monterrey, 2026–27. Una publicación de CRTQ, de NO MAD CORNER.</p>
+      <a href="#mapa" style="margin-top:6px;display:inline-flex;align-items:center;gap:8px;font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:12px 20px;background:var(--paper-0);color:var(--ink-deep);border:2px solid var(--ink-black);border-radius:999px;box-shadow:var(--shadow-sticker);text-decoration:none" style-hover="background:var(--sun-200);color:var(--ink-deep)">↑ Volver al mapa</a>
+      <a href="Guia%20CRTQ%20Libro.dc.html" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:12px 20px;background:var(--ink-400);color:var(--paper-0);border:2px solid var(--ink-black);border-radius:999px;box-shadow:var(--shadow-sticker);text-decoration:none" style-hover="background:var(--ink-500);color:var(--paper-0)">Edición impresa · el libro →</a>
+      <sc-if value="{{ notas }}" hint-placeholder-val="{{ true }}">
+        <a href="Fotos%20CRTQ.dc.html" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:12px 20px;background:var(--paper-0);color:var(--ink-deep);border:2px solid var(--ink-black);border-radius:999px;box-shadow:var(--shadow-sticker);text-decoration:none" style-hover="background:var(--sun-200);color:var(--ink-deep)">Lista de fotos →</a>
+      </sc-if>
+    </div>
+  </section>
+</main>
+
+<x-import component-from-global-scope="NOMADCORNER_63bb81.Footer" hint-size="100%,340px"></x-import>
+<sc-if value="{{ esAdminG }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;left:16px;bottom:16px;z-index:60;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+  <button onClick="{{ toggleEditar }}" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:11px 18px;background:{{ editBg }};color:{{ editFg }};border:2px solid var(--ink-black);border-radius:999px;box-shadow:var(--shadow-sticker);cursor:pointer">{{ editLabel }}</button>
+  <sc-if value="{{ editando }}" hint-placeholder-val="{{ false }}">
+    <span style="font-family:var(--font-mono);font-size:11px;padding:6px 10px;background:var(--paper-0);color:var(--ink-deep);border:1.5px solid var(--ink-black)">{{ editInfo }}</span>
+    <button onClick="{{ descargarEdiciones }}" style="font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;background:var(--paper-0);color:var(--ink-deep);border:2px solid var(--ink-black);border-radius:999px;cursor:pointer">Guardar archivo</button>
+    <button onClick="{{ cargarEdiciones }}" style="font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;background:var(--paper-0);color:var(--ink-deep);border:2px solid var(--ink-black);border-radius:999px;cursor:pointer">Cargar archivo</button>
+    <button onClick="{{ borrarEdiciones }}" style="font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;background:var(--paper-0);color:var(--ink-400);border:2px solid var(--ink-black);border-radius:999px;cursor:pointer">Deshacer todo</button>
+  </sc-if>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;orden&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Como en la lista&quot;,&quot;Por momento del día&quot;],&quot;default&quot;:&quot;Como en la lista&quot;,&quot;tsType&quot;:&quot;'Como en la lista' | 'Por momento del día'&quot;,&quot;section&quot;:&quot;Estructura&quot;},&quot;notas&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Edición&quot;},&quot;estiloMapa&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Boceto&quot;,&quot;Calles&quot;],&quot;default&quot;:&quot;Boceto&quot;,&quot;tsType&quot;:&quot;'Boceto' | 'Calles'&quot;,&quot;section&quot;:&quot;Mapa&quot;}}">
+class Component extends DCLogic {
+  state = { listo: !!(window.CRTQ && window.CRTQ.util), cat: null, abierto: false, ruta: null, activo: null, hover: null, tick: 0 };
+  mapRef = React.createRef();
+  listRef = React.createRef();
+
+  componentDidMount() {
+    this._onU = () => this.setState(st => ({ tick: st.tick + 1 }));
+    window.addEventListener('crtq-usuarios', this._onU);
+    if (!this.state.listo) {
+      this._poll = setInterval(() => {
+        if (window.CRTQ && window.CRTQ.util) { clearInterval(this._poll); this.setState({ listo: true }, () => { this.sync(); this.hashInicial(); }); }
+      }, 50);
+    } else this.hashInicial();
+    this._onMsg = (e) => {
+      const d = e.data;
+      if (!d || typeof d !== 'object' || typeof d.type !== 'string' || d.type.indexOf('crtq:') !== 0) return;
+      if (d.type === 'crtq:ready') this.sync();
+      else if (d.type === 'crtq:select') { this.setState({ activo: d.id }); this.scrollLista(d.id); }
+      else if (d.type === 'crtq:open') window.location.href = window.CRTQ.util.pagina(d.id);
+    };
+    window.addEventListener('message', this._onMsg);
+    this._medir = () => {
+      const h = document.querySelector('header[data-screen-label="00 Cabecera"]'), w = document.querySelector('[data-crtq-page]');
+      if (h && w && h.offsetHeight) w.style.setProperty('--hdr', h.offsetHeight + 'px');
+    };
+    window.addEventListener('resize', this._medir);
+    requestAnimationFrame(this._medir);
+    this._onClick = (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+      const id = a.getAttribute('href').slice(1);
+      if (!id || !document.getElementById(id)) return;
+      e.preventDefault();
+      this._medir();
+      this.irA(id);
+    };
+    document.addEventListener('click', this._onClick);
+    this._reloj = setInterval(() => this.setState(s => ({ tick: s.tick + 1 })), 60000);
+    this.sync();
+  }
+
+  editVals() {
+    const U = window.CRTQ && window.CRTQ.util;
+    if (!this._ed && U && U.editor) this._ed = U.editor(() => this.setState(st => ({ tick: st.tick + 1 })));
+    const ed = this._ed, on = !!this.state.editando, n = ed ? ed.cuenta() : 0;
+    return {
+      editando: on, editLabel: on ? '✓ Listo' : '✎ Editar textos', editBg: on ? 'var(--ink-deep)' : 'var(--paper-0)', editFg: on ? 'var(--sun-400)' : 'var(--ink-deep)',
+      editInfo: 'Clic en un texto marcado · ' + n + ' cambio' + (n === 1 ? '' : 's') + ' guardado' + (n === 1 ? '' : 's'),
+      toggleEditar: () => this.setState(st => ({ editando: !st.editando })),
+      descargarEdiciones: () => ed && ed.descargar(), cargarEdiciones: () => ed && ed.cargar(), borrarEdiciones: () => ed && ed.borrar()
+    };
+  }
+  componentWillUnmount() {
+    window.removeEventListener('crtq-usuarios', this._onU);
+    if (this._ed) this._ed.fin();
+    clearInterval(this._poll);
+    clearInterval(this._reloj);
+    window.removeEventListener('message', this._onMsg);
+    window.removeEventListener('resize', this._medir);
+    document.removeEventListener('click', this._onClick);
+  }
+
+  componentDidUpdate(prev) {
+    if (prev.estiloMapa !== this.props.estiloMapa) this.sync();
+    if (this._ed) this._ed.set(!!this.state.editando);
+  }
+
+  hashInicial() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h) setTimeout(() => { if (this._medir) this._medir(); this.irA(h); }, 500);
+  }
+
+  post(msg) {
+    const f = this.mapRef.current || document.querySelector('iframe[data-crtq-map]');
+    if (f && f.contentWindow) f.contentWindow.postMessage(msg, '*');
+  }
+
+  sync() {
+    this.post({ type: 'crtq:style', style: this.props.estiloMapa ?? 'Boceto' });
+    if (this.state.ruta) this.post({ type: 'crtq:route', id: this.state.ruta });
+    else this.post({ type: 'crtq:filter', cat: this.state.cat, abierto: this.state.abierto });
+  }
+
+  irA(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const h = document.querySelector('header[data-screen-label="00 Cabecera"]');
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - (h ? h.offsetHeight : 100) - 16, behavior: 'smooth' });
+  }
+
+  scrollLista(id) {
+    const c = this.listRef.current, r = document.getElementById('fila-' + id);
+    if (c && r) c.scrollTo({ top: Math.max(0, r.offsetTop - 12), behavior: 'smooth' });
+  }
+
+  setCat(cat) { this.setState({ cat, ruta: null }, () => this.sync()); }
+  toggleAbierto() { this.setState(s => ({ abierto: !s.abierto, ruta: null }), () => this.sync()); }
+  setRuta(id) { this.setState(s => ({ ruta: s.ruta === id ? null : id }), () => this.sync()); }
+  verRuta(id) { this.setState({ ruta: id }, () => { this.sync(); this.irA('mapa'); }); }
+  enfocar(id) { this.setState({ activo: id }); this.post({ type: 'crtq:focus', id }); }
+
+  verEnMapa(id) {
+    this.setState({ cat: null, abierto: false, ruta: null, activo: id }, () => {
+      this.sync();
+      this.irA('mapa');
+      setTimeout(() => { this.post({ type: 'crtq:focus', id }); this.scrollLista(id); }, 120);
+    });
+  }
+
+  chipEstilo(on) {
+    return { bg: on ? 'var(--ink-deep)' : 'var(--paper-0)', fg: on ? 'var(--sun-400)' : 'var(--ink-deep)', sombra: on ? 'none' : 'var(--shadow-sticker)' };
+  }
+
+  ficha(p, notas) {
+    const C = window.CRTQ, U = C.util, c = U.cat[p.categoria], m = C.momentos[c.momento];
+    const e = U.estado(p), inv = U.investigado(p), ub = U.ubicado(p);
+    return {
+      id: p.id, n: p.n, nombre: p.nombre, anchor: 'lugar-' + p.id, screen: 'N° ' + p.n + ' ' + p.nombre,
+      cat: c.nombre, codigo: c.codigo, hex: c.hex, tinta: c.tinta,
+      folio: U.folio(p), momento: m.nombre, momentoHex: m.hex,
+      ...(() => {
+        const A = window.CRTQ_U, log = !!(A && A.usuario()), adm = !!(A && A.esAdmin()), vis = !!(A && A.visitado(p.id)), fav = !!(A && A.favorito(p.categoria) === p.id);
+        const mis = log ? A.notas(p.id).map((n, j) => ({ t: n.t, f: n.f, borrar: () => A.borrarNota(p.id, j) })) : [];
+        const notaId = 'crtq-nota-' + p.id;
+        return {
+          logueado: log, admin: adm, esFavorito: fav,
+          visLabel: vis ? '✓ Visitado' : 'Marcar visitado', visBg: vis ? 'var(--stamp-green)' : 'var(--paper-0)', visFg: vis ? 'var(--paper-0)' : 'var(--ink-deep)',
+          toggleVisitado: () => A && A.toggleVisitado(p.id),
+          favLabel: fav ? '★ Favorito del capítulo' : '☆ Hacer favorito', favBg: fav ? 'var(--sun-400)' : 'var(--paper-0)',
+          toggleFavorito: () => A && A.setFavorito(p.categoria, p.id),
+          cambiarFoto: () => A && A.cambiarFoto('crtq-' + p.id + '-foto-1'), quitarFoto: () => A && A.quitarFoto('crtq-' + p.id + '-foto-1'), fotoPropia: !!(A && A.fotoPropia('crtq-' + p.id + '-foto-1')),
+          misNotas: mis, notaId,
+          agregarNota: () => { const t = document.getElementById(notaId); if (t && t.value.trim()) { A.agregarNota(p.id, t.value); t.value = ''; } },
+          verMargenU: notas || log || !!(p.notasMargen || []).length,
+          margenSlotU: notas && !log && !(p.notasMargen || []).length
+        };
+      })(),
+      motivo: p.motivo || '', tieneMotivo: !!p.motivo, motivoSlot: notas && !p.motivo, verMotivo: !!p.motivo || notas,
+      notasMargen: (p.notasMargen || []).map(t => ({ t })), margenSlot: notas && !(p.notasMargen || []).length, verMargen: !!(p.notasMargen || []).length || notas,
+      cruces: U.cruces(p).map(q => ({ folio: U.folio(q), nombre: q.nombre, href: '#lugar-' + q.id, hex: c.hex === '#E3A514' || c.hex === '#9DAE1E' ? 'var(--ink-deep)' : c.hex })),
+      tieneCruces: U.cruces(p).length > 0,
+      barrio: p.barrio || (notas ? 'Dirección por investigar' : c.nombre),
+      precio: p.precio || '', deck: p.deck || '',
+      investigado: inv, pendiente: !inv && notas,
+      ubicado: ub, noUbicado: !ub,
+      estado: e ? e.texto : '', estadoColor: e && e.abierto ? 'var(--stamp-green)' : 'var(--ink-muted)',
+      href: U.pagina(p.id), maps: U.maps(p),
+      porVerificar: notas && inv && (p.verificar || []).length ? 'Por verificar · ' + p.verificar.length : '',
+      verEnMapa: () => this.verEnMapa(p.id),
+      ...(() => { const fo = (window.CRTQ_FOTOS || {})['crtq-' + p.id + '-foto-1'] || {}; return { fotoId: 'crtq-' + p.id + '-foto-1', fotoTexto: 'Foto principal · ' + p.nombre, fotoSrc: window.CRTQ_FOTO ? window.CRTQ_FOTO('crtq-' + p.id + '-foto-1', 1200) : (fo.src || ''), fotoHref: fo.href || '', fotoCredito: notas ? (fo.credito || '') : (fo.credito || '').replace(' · uso por confirmar', '').replace('Ilustrativa, no es del lugar', 'Imagen ilustrativa') }; })()
+    };
+  }
+
+  capitulos(notas) {
+    const C = window.CRTQ, U = C.util;
+    const pal = ['uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince'];
+    let cats = C.categorias.slice();
+    if ((this.props.orden ?? 'Como en la lista') === 'Por momento del día') {
+      const k = { manana: 0, mesa: 1, noche: 2 };
+      cats = cats.map((c, i) => [c, i]).sort((a, b) => k[a[0].momento] - k[b[0].momento] || a[1] - b[1]).map(x => x[0]);
+    }
+    return cats.map((c, i) => {
+      const m = C.momentos[c.momento], ls = C.lugares.filter(p => p.categoria === c.id);
+      const num = String(i + 1).padStart(2, '0');
+      const noche = c.momento === 'noche', mesa = c.momento === 'mesa';
+      return {
+        id: c.id, nombre: c.nombre, lema: c.lema, intro: c.intro, codigo: c.codigo, hex: c.hex, tinta: c.tinta, momento: m.nombre,
+        rango: ls.length ? U.folio(ls[0]) + ' → ' + U.folio(ls[ls.length - 1]) : '',
+        anchor: 'cap-' + c.id, num, screen: String(i + 5).padStart(2, '0') + ' ' + c.nombre,
+        eyebrow: 'Capítulo ' + (pal[i] || num) + ' · ' + m.nombre + ' · ' + ls.length + ' lugares',
+        ubicados: ls.filter(U.ubicado).length,
+        stamp: noche ? 'ink' : ['ink', 'green', 'blue', 'pink'][i % 4], giro: [-8, 6, -4, 7][i % 4],
+        bg: 'var(--paper-50)', titulo: 'var(--ink-deep)', texto: 'var(--ink-deep)',
+        fotoId: 'crtq-cap-' + c.id, fotoTexto: 'Foto del capítulo · ' + c.nombre,
+        fotoSrc: window.CRTQ_FOTO ? window.CRTQ_FOTO('crtq-cap-' + c.id, 1280) : (((window.CRTQ_FOTOS || {})['crtq-cap-' + c.id] || {}).src || ''), fotoCredito: ((window.CRTQ_FOTOS || {})['crtq-cap-' + c.id] || {}).credito || '',
+        dato: c.dato || '', tieneDato: !!c.dato,
+        notaInterna: c.notaInterna || '', tieneNotaInterna: notas && !!c.notaInterna,
+        lugares: ls.map(p => this.ficha(p, notas))
+      };
+    });
+  }
+
+  renderVals() {
+    const C = window.CRTQ;
+    const notas = (this.props.notas ?? true) && !!(window.CRTQ_U && window.CRTQ_U.esAdmin());
+    const vacio = { capitulos: [], chips: [], rutasChips: [], lista: [], rutas: [], notas, mapRef: this.mapRef, listRef: this.listRef, resumen: '', abiertoChip: {}, abiertoActivo: false, estadoEdicion: '' };
+    if (!C || !C.util) return vacio;
+    const U = C.util, { cat, abierto, ruta, activo, hover } = this.state;
+    const capitulos = this.capitulos(notas);
+    const ubicados = C.lugares.filter(U.ubicado);
+    const chips = [{ id: null, label: 'Todas', count: ubicados.length + '/' + C.lugares.length, punto: null }]
+      .concat(capitulos.map(k => ({ id: k.id, label: k.nombre, count: k.ubicados + '/' + k.lugares.length, punto: k.hex })))
+      .map(c => Object.assign(c, this.chipEstilo(!ruta && c.id === cat), { onClick: () => this.setCat(c.id) }));
+    const abiertoChip = Object.assign({ onClick: () => this.toggleAbierto() }, this.chipEstilo(abierto && !ruta));
+    const rutasChips = C.rutas.map(r => Object.assign({ codigo: r.codigo, nombre: r.nombre, onClick: () => this.setRuta(r.id) }, this.chipEstilo(r.id === ruta)));
+
+    const fila = (p, extra) => {
+      const f = this.ficha(p, notas);
+      return Object.assign(f, {
+        fondo: p.id === activo ? 'var(--sun-200)' : p.id === hover ? 'var(--paper-50)' : 'transparent',
+        cursor: f.ubicado ? 'pointer' : 'default',
+        onClick: () => { if (f.ubicado) this.enfocar(p.id); },
+        onEnter: () => { this.setState({ hover: p.id }); this.post({ type: 'crtq:hover', id: p.id }); },
+        onLeave: () => { this.setState({ hover: null }); this.post({ type: 'crtq:hover', id: null }); }
+      }, extra);
+    };
+    let lista, listaTitulo, listaNota = '';
+    if (ruta) {
+      const r = C.rutas.find(x => x.id === ruta);
+      lista = r.paradas.map((s, j) => {
+        const p = U.lugar[s.id];
+        return fila(p, { badge: String(j + 1), meta: s.hora + ' · ' + U.cat[p.categoria].nombre + (U.ubicado(p) ? '' : ' · por ubicar') });
+      });
+      listaTitulo = r.nombre;
+      const sin = r.paradas.filter(s => !U.ubicado(U.lugar[s.id])).length;
+      listaNota = sin ? sin + (sin === 1 ? ' parada todavía no está en el mapa.' : ' paradas todavía no están en el mapa.') : '';
+    } else {
+      const base = C.lugares.filter(p => !cat || p.categoria === cat);
+      const vis = base.filter(p => U.ubicado(p) && (!abierto || (U.estado(p) || {}).abierto));
+      lista = vis.map(p => fila(p, { badge: U.cat[p.categoria].codigo, meta: [U.cat[p.categoria].nombre, p.barrio, (U.estado(p) || {}).texto].filter(Boolean).join(' · ') }));
+      listaTitulo = (cat ? U.cat[cat].nombre : 'Todos los lugares') + (abierto ? ' · abierto ahora' : '');
+      const sin = base.filter(p => !U.ubicado(p)).length;
+      listaNota = sin ? sin + ' lugares de esta selección todavía no están en el mapa. Los encuentras en su capítulo.' : '';
+    }
+
+    const rutas = C.rutas.map((r, i) => ({
+      id: r.id, nombre: r.nombre, lema: r.lema, codigo: r.codigo, desde: r.desde, hasta: r.hasta,
+      fecha: r.cuando + ' · ' + r.paradas.length + ' paradas', num: 'Ruta ' + String(i + 1).padStart(2, '0'),
+      anchor: 'ruta-' + r.id, verEnMapa: () => this.verRuta(r.id),
+      ticket: { from: r.desde, to: r.hasta, date: r.cuando + ' · ' + r.paradas.length + ' paradas', code: r.codigo, status: 'Borrador' },
+      paradas: r.paradas.map((s, j) => {
+        const p = U.lugar[s.id], c = U.cat[p.categoria], m = C.momentos[c.momento];
+        return { j: String(j + 1), hora: s.hora, nombre: p.nombre, cat: U.folio(p) + ' · ' + c.nombre, hex: c.hex, tinta: c.tinta, href: U.pagina(p.id), falta: notas && !U.ubicado(p) };
+      })
+    }));
+
+    const inv = C.lugares.filter(U.investigado).length;
+    return {
+      capitulos, chips, abiertoChip, rutasChips, lista, listaTitulo, rutas, notas,
+      ...this.editVals(),
+      ...(() => { const A = window.CRTQ_U, u = A && A.usuario(), adm = A && A.esAdmin(); return {
+        cuentaLabel: adm ? '★ Admin' : u ? u + ' · ' + A.totalVisitados() + ' visitados' : 'Entrar',
+        cuentaBg: adm ? 'var(--sun-400)' : u ? 'var(--stamp-green)' : 'var(--paper-0)', cuentaFg: u && !adm ? 'var(--paper-0)' : 'var(--ink-deep)',
+        abrirCuenta: () => A && ((u || adm) ? A.abrirPanel() : A.abrirLogin(false)), esAdminG: !!adm
+      }; })(),
+      fuentesTodas: C.categorias.filter(c => (c.fuentes || []).length).map(c => ({ nombre: c.nombre, codigo: c.codigo, hex: c.hex, tinta: c.tinta, fuentes: c.fuentes })),
+      abiertoActivo: !!(U.abiertoActivo && U.abiertoActivo()),
+      listaCuenta: String(lista.length).padStart(2, '0'),
+      listaNota, hayNota: !!listaNota, listaVacia: !lista.length,
+      vacioTexto: ruta ? 'Ninguna parada de esta ruta está ubicada todavía.' : abierto ? 'Nada abierto ahora con horario confirmado.' : 'Esta categoría todavía no tiene lugares en el mapa.',
+      enRuta: !!ruta, salirRuta: () => this.setRuta(ruta),
+      mapRef: this.mapRef, listRef: this.listRef,
+      resumen: C.lugares.length + ' lugares · ' + C.categorias.length + ' capítulos',
+      estadoEdicion: inv + ' de ' + C.lugares.length + ' fichas escritas · ' + ubicados.length + ' en el mapa'
+    };
+  }
+}
+</script>
+</body>
+</html>

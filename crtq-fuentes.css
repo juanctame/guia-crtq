@@ -1,0 +1,9 @@
+/* Studio6: base de todos los textos de cuerpo y las itálicas. Titulares, banners y mono no cambian. */
+@font-face { font-family: 'Studio6'; src: url('assets/fonts/Studio6-Regular.ttf') format('truetype'); font-weight: 300 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Studio6'; src: url('assets/fonts/Studio6-Italic.ttf') format('truetype'); font-weight: 300 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Studio6'; src: url('assets/fonts/Studio6-Medium.ttf') format('truetype'); font-weight: 500 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Studio6'; src: url('assets/fonts/Studio6-MediumItalic.ttf') format('truetype'); font-weight: 500 700; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Studio6'; src: url('assets/fonts/Studio6-ExtraBoldItalic.ttf') format('truetype'); font-weight: 800 900; font-style: italic; font-display: swap; }
+html:root { --font-serif: 'Studio6', Georgia, serif; --font-sans: 'Studio6', system-ui, sans-serif; }
+body { font-family: 'Studio6', Georgia, serif; }
+[style*="font-style:italic"], [style*="font-style: italic"], em, i:not([data-lucide]) { font-family: 'Studio6', Georgia, serif !important; }

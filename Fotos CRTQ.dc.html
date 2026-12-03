@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="referrer" content="no-referrer">
+  <script src="./crtq-clave.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="_ds/no-mad-corner-63bb8115-ff58-43e1-a95a-d4612b5a92ca/colors_and_type.css">
+  <link rel="stylesheet" href="crtq-fuentes.css">
+  <link rel="stylesheet" href="_ds/no-mad-corner-63bb8115-ff58-43e1-a95a-d4612b5a92ca/styles.css">
+  <script src="_ds/no-mad-corner-63bb8115-ff58-43e1-a95a-d4612b5a92ca/_ds_bundle.js"></script>
+  <script src="./crtq-datos.js"></script>
+  <script src="./crtq-fotos.js"></script>
+  <script src="./crtq-foto-tam.js"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;background:#FBF5E5;color:#2A1A06;-webkit-font-smoothing:antialiased}
+    a{color:#D8501A;text-decoration-thickness:1.5px;text-underline-offset:3px}
+    a:hover{color:#B53A0F;text-decoration-thickness:2.5px}
+  </style>
+</helmet>
+
+<div style="min-height:100vh;background:var(--paper-50)">
+  <header data-screen-label="01 Lista de fotos" style="background:var(--sun-400);border-bottom:2.5px solid var(--ink-black)">
+    <div style="max-width:1120px;margin:0 auto;padding:40px 28px 36px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-deep)">
+        <span>Guía CRTQ · 26–27</span><span>Producción · Fotos</span>
+      </div>
+      <h1 style="margin:22px 0 0;font-family:var(--font-display);font-weight:400;font-size:clamp(52px,9vw,112px);line-height:.88;letter-spacing:-.02em;text-transform:uppercase;color:var(--ink-400)">Lista de fotos</h1>
+      <p style="margin:18px 0 0;max-width:640px;font-family:var(--font-serif);font-size:20px;line-height:1.5;color:var(--ink-deep);text-wrap:pretty">Cinco fotos por lugar y una por capítulo. Nómbrenlas como aparece abajo y súbanlas al chat: entran solas a la página de cada lugar, a la revista y a la edición impresa.</p>
+      <div style="margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+        <span style="display:inline-flex;align-items:center;gap:10px;padding:10px 16px;background:var(--paper-0);border:2px solid var(--ink-black);border-radius:999px;box-shadow:var(--shadow-sticker);font-family:var(--font-mono);font-size:13px;color:var(--ink-deep)">{{ progreso }}</span>
+        <a href="Guia%20CRTQ%20v2.dc.html" style="font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-deep)">← Volver a la guía</a>
+      </div>
+    </div>
+  </header>
+
+  <section data-screen-label="02 Especificaciones" style="border-bottom:2.5px solid var(--ink-black)">
+    <div style="max-width:1120px;margin:0 auto;padding:36px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px">
+      <div style="padding:18px;background:var(--paper-0);border:2.5px solid var(--ink-black);box-shadow:var(--shadow-sticker)">
+        <div style="font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-400)">Resolución</div>
+        <p style="margin:10px 0 0;font-family:var(--font-serif);font-size:16px;line-height:1.5;color:var(--ink-black)">4K o más: 3840 px en el lado largo. JPG a máxima calidad, sin filtros de app.</p>
+      </div>
+      <div style="padding:18px;background:var(--paper-0);border:2.5px solid var(--ink-black);box-shadow:var(--shadow-sticker)">
+        <div style="font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-400)">Formatos</div>
+        <p style="margin:10px 0 0;font-family:var(--font-serif);font-size:16px;line-height:1.5;color:var(--ink-black)">La principal y la apertura de capítulo, 4:3 horizontal. Las cuatro de detalle, 1:1.</p>
+      </div>
+      <div style="padding:18px;background:var(--paper-0);border:2.5px solid var(--ink-black);box-shadow:var(--shadow-sticker)">
+        <div style="font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-400)">Luz y tono</div>
+        <p style="margin:10px 0 0;font-family:var(--font-serif);font-size:16px;line-height:1.5;color:var(--ink-black)">Luz natural y cálida, un poco lavada, con grano. Nada de luz azul ni plato de estudio.</p>
+      </div>
+      <div style="padding:18px;background:var(--paper-0);border:2.5px solid var(--ink-black);box-shadow:var(--shadow-sticker)">
+        <div style="font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-400)">Crédito</div>
+        <p style="margin:10px 0 0;font-family:var(--font-serif);font-size:16px;line-height:1.5;color:var(--ink-black)">Anoten quién tomó cada foto. El crédito sale sobre la imagen en la guía.</p>
+      </div>
+    </div>
+    <div style="max-width:1120px;margin:0 auto;padding:0 28px 36px">
+      <div style="display:flex;flex-wrap:wrap;background:var(--paper-0);border:2.5px solid var(--ink-black);box-shadow:var(--shadow-sticker-lg)">
+        <div style="flex:1 1 260px;min-width:0;padding:20px 22px;background:var(--sun-400);border-right:2px dashed var(--ink-black)">
+          <div style="font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-deep)">¿Fotos del propio lugar?</div>
+          <p style="margin:10px 0 0;font-family:var(--font-serif);font-size:17px;line-height:1.45;color:var(--ink-deep);text-wrap:pretty">Pídanlas por escrito y publíquenlas con crédito. Cada lugar trae su Instagram abajo; este mensaje sirve de base.</p>
+        </div>
+        <p style="flex:2 1 420px;min-width:0;margin:0;padding:20px 22px;font-family:var(--font-mono);font-size:13.5px;line-height:1.7;color:var(--ink-black)">Hola, somos CRTQ, la app de NO MAD CORNER. Su lugar está en la Guía CRTQ 26·27 de Monterrey. ¿Nos comparten de 3 a 5 fotos en 4K (el lugar, el plato de la casa, la cocina o la barra y su equipo) para publicarlas con crédito a quien las tomó?</p>
+      </div>
+    </div>
+  </section>
+
+  <main style="max-width:1120px;margin:0 auto;padding:8px 28px 96px">
+    <sc-for list="{{ capitulos }}" as="cap" hint-placeholder-count="2">
+      <section data-screen-label="{{ cap.screen }}" style="margin-top:40px">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding-bottom:14px;border-bottom:2.5px solid var(--ink-black)">
+          <span style="flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:{{ cap.hex }};color:{{ cap.tinta }};border:2px solid var(--ink-black);box-shadow:var(--shadow-sticker);display:flex;align-items:center;justify-content:center;font-family:var(--font-banner-brand);font-size:12px;line-height:1;transform:rotate(-6deg)">{{ cap.codigo }}</span>
+          <h2 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1;text-transform:uppercase;color:var(--ink-deep)">{{ cap.nombre }}</h2>
+          <span style="margin-left:auto;font-family:var(--font-mono);font-size:12px;color:var(--ink-muted)">{{ cap.cuenta }}</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:14px 0;border-bottom:1.5px dashed var(--ink-black)">
+          <span style="font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-deep)">Apertura del capítulo · 4:3</span>
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-black)">{{ cap.capArchivo }}</span>
+          <span style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:11px;color:var(--ink-muted)"><span style="width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink-black);background:{{ cap.capPunto }}"></span>{{ cap.capEstado }}</span>
+        </div>
+        <sc-for list="{{ cap.lugares }}" as="l" hint-placeholder-count="4">
+          <article style="display:flex;flex-wrap:wrap;gap:14px 24px;padding:18px 0;border-bottom:1.5px dashed var(--ink-black)">
+            <div style="flex:1 1 220px;min-width:0">
+              <div style="display:flex;align-items:baseline;gap:10px">
+                <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted)">{{ l.n }}</span>
+                <a href="{{ l.href }}" style="font-family:var(--font-serif-display);font-size:22px;line-height:1.1;color:var(--ink-deep);text-decoration:none">{{ l.nombre }}</a>
+              </div>
+              <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 12px;font-family:var(--font-mono);font-size:12px">
+                <sc-if value="{{ l.tieneIg }}" hint-placeholder-val="{{ true }}"><a href="{{ l.igHref }}" target="_blank" rel="noopener">{{ l.ig }}</a></sc-if>
+                <sc-if value="{{ l.sinIg }}" hint-placeholder-val="{{ false }}"><span style="color:var(--ink-muted)">Sin Instagram</span></sc-if>
+                <span style="color:var(--ink-muted)">{{ l.cuenta }} fotos</span>
+              </div>
+            </div>
+            <div style="flex:3 1 520px;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px">
+              <sc-for list="{{ l.tomas }}" as="t" hint-placeholder-count="5">
+                <div style="min-width:0;padding:9px 10px;background:var(--paper-0);border:2px solid var(--ink-black);border-radius:6px;display:flex;flex-direction:column;gap:5px">
+                  <sc-if value="{{ t.tieneFoto }}" hint-placeholder-val="{{ false }}">
+                    <a href="{{ t.href }}" target="_blank" rel="noopener" title="{{ t.credito }}" style="display:block;aspect-ratio:4/3;margin:-3px -4px 4px;border:1.5px solid var(--ink-black);border-radius:3px;overflow:hidden;background:var(--paper-100)"><img src="{{ t.src }}" alt="{{ t.label }}" loading="lazy" referrerpolicy="no-referrer" style="display:block;width:100%;height:100%;object-fit:cover"></a>
+                  </sc-if>
+                  <div style="display:flex;align-items:center;gap:8px;min-width:0">
+                    <span style="flex:0 0 auto;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--ink-black);background:var(--sun-400);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:11px;line-height:1;color:var(--ink-deep)">{{ t.n }}</span>
+                    <span style="min-width:0;font-family:var(--font-banner-brand);font-size:10.5px;letter-spacing:.12em;line-height:1.25;text-transform:uppercase;color:var(--ink-deep)">{{ t.label }}</span>
+                  </div>
+                  <span title="{{ t.archivo }}" style="font-family:var(--font-mono);font-size:11px;line-height:1.35;color:var(--ink-black);overflow-wrap:anywhere;user-select:all">{{ t.archivo }}</span>
+                  <span style="display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:11px;color:var(--ink-muted)"><span style="width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink-black);background:{{ t.punto }}"></span>{{ t.formato }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </article>
+        </sc-for>
+      </section>
+    </sc-for>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;soloPendientes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Vista&quot;}}">
+class Component extends DCLogic {
+  state = { listo: !!(window.CRTQ && window.CRTQ.util) };
+
+  componentDidMount() {
+    if (!this.state.listo) {
+      this._poll = setInterval(() => {
+        if (window.CRTQ && window.CRTQ.util) { clearInterval(this._poll); this.setState({ listo: true }); }
+      }, 50);
+    }
+  }
+  componentWillUnmount() { clearInterval(this._poll); }
+
+  renderVals() {
+    const C = window.CRTQ, F = window.CRTQ_FOTOS || {}, solo = this.props.soloPendientes ?? false;
+    if (!C || !C.util) return { capitulos: [], progreso: '' };
+    const TOMAS = ['Principal · el lugar', 'El plato de la casa', 'La cocina o la barra', 'La mesa', 'La gente'];
+    const FMT = ['4:3', '1:1', '1:1', '1:1', '1:1'];
+    const punto = ok => ok ? 'var(--stamp-green)' : 'transparent';
+    let total = 0, listas = 0;
+    const capitulos = C.categorias.map((c, i) => {
+      const m = C.momentos[c.momento], fc = F['crtq-cap-' + c.id], capProv = !!(fc && fc.provisional), capOk = !!fc && !capProv;
+      total++; if (capOk) listas++;
+      const lugares = C.lugares.filter(p => p.categoria === c.id).map(p => {
+        const tomas = TOMAS.map((t, k) => {
+          const f = F['crtq-' + p.id + '-foto-' + (k + 1)], ok = !!f && !f.provisional && !f.referencia;
+          total++; if (ok) listas++;
+          const est = !f ? 'Pendiente' : f.ilustrativa ? 'Ilustrativa · Commons' : f.provisional ? 'Provisional' : f.referencia ? 'Referencia · pedir permiso' : 'Lista';
+          const col = !f ? 'transparent' : f.provisional ? 'var(--stamp-blue)' : f.referencia ? 'var(--ink-400)' : 'var(--stamp-green)';
+          return { n: String(k + 1), label: t, formato: FMT[k] + ' · ' + est, archivo: p.id + '-' + (k + 1) + '.jpg', punto: col, ok, tieneFoto: !!(f && f.src), src: f && f.src ? (window.CRTQ_FOTO_TAM ? window.CRTQ_FOTO_TAM(f.src, 400) : f.src) : '', href: (f && (f.href || f.src)) || '', credito: (f && f.credito) || '' };
+        });
+        const hechas = tomas.filter(t => t.ok).length;
+        return { n: 'N° ' + p.n, nombre: p.nombre, href: C.util.pagina(p.id), ig: p.ig ? '@' + p.ig : '', igHref: p.ig ? 'https://instagram.com/' + p.ig : '', tieneIg: !!p.ig, sinIg: !p.ig, cuenta: hechas + '/5', completo: hechas === 5, tomas };
+      });
+      const vis = solo ? lugares.filter(l => !l.completo) : lugares;
+      return {
+        id: c.id, nombre: c.nombre, codigo: c.codigo, hex: m.hex, tinta: m.tinta,
+        screen: String(i + 3).padStart(2, '0') + ' ' + c.nombre,
+        cuenta: lugares.length + ' lugares · ' + (lugares.length * 5 + 1) + ' fotos',
+        capArchivo: 'capitulo-' + c.id + '.jpg', capEstado: capProv ? 'Provisional · Wikimedia Commons' : capOk ? 'Lista' : 'Pendiente', capPunto: capProv ? 'var(--stamp-blue)' : punto(capOk),
+        lugares: vis, mostrar: vis.length > 0 || !capOk
+      };
+    }).filter(k => !solo || k.mostrar);
+    return { capitulos, progreso: listas + ' de ' + total + ' fotos listas' };
+  }
+}
+</script>
+</body>
+</html>

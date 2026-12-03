@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="_ds/no-mad-corner-63bb8115-ff58-43e1-a95a-d4612b5a92ca/colors_and_type.css">
+  <link rel="stylesheet" href="_ds/no-mad-corner-63bb8115-ff58-43e1-a95a-d4612b5a92ca/styles.css">
+  <script src="_ds/no-mad-corner-63bb8115-ff58-43e1-a95a-d4612b5a92ca/_ds_bundle.js"></script>
+  <script src="./image-slot.js"></script>
+  <script src="./guia-data.js"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:#FBF5E5;color:#2A1A06;-webkit-font-smoothing:antialiased}
+    a{color:#D8501A;text-decoration-thickness:1.5px;text-underline-offset:3px}
+    a:hover{color:#B53A0F;text-decoration-thickness:2.5px}
+  </style>
+</helmet>
+
+<div aria-hidden="true" style="position:fixed;inset:0;background-image:url(assets/pattern-paper.svg);opacity:.28;mix-blend-mode:multiply;pointer-events:none;z-index:60"></div>
+
+<div data-crtq-page="1" style="position:relative;min-height:100%">
+<header ref="{{ headerRef }}" data-screen-label="00 Cabecera" style="position:sticky;top:0;z-index:50;background:var(--paper-50);border-bottom:2.5px solid var(--ink-black)">
+  <div style="background:var(--ink-400);color:var(--paper-0);font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:6px 28px;display:flex;gap:18px;border-bottom:2px solid var(--ink-black);white-space:nowrap;overflow:hidden">
+    <span>Monterrey, N.L.</span><span style="opacity:.6">·</span><span>25°41′N 100°19′O</span><span style="opacity:.6">·</span><span>Vol. 01 — Invierno 2026</span><span style="opacity:.6">·</span><span>{{ resumen }}</span>
+  </div>
+  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px 28px;padding:12px 28px">
+    <a href="#portada" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink-deep);flex:0 0 auto">
+      <img src="assets/logo-sticker.png" alt="NO MAD CORNER" style="width:44px;height:44px;border-radius:50%;border:2px solid var(--ink-black);box-shadow:var(--shadow-sticker);transform:rotate(-6deg);display:block">
+      <span style="font-family:var(--font-display);font-size:28px;line-height:1;text-transform:uppercase;color:var(--ink-deep)">Guia CRTQ</span>
+    </a>
+    <nav style="flex:1 1 0;min-width:0;display:flex;align-items:center;gap:22px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;padding:4px 24px 4px 0;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)">
+      <a href="#como-elegimos" style="font-family:var(--font-sans);font-size:15px;font-weight:500;color:var(--ink-black);text-decoration:none" style-hover="color:var(--ink-400)">Cómo elegimos</a>
+      <sc-for list="{{ grupos }}" as="g" hint-placeholder-count="4">
+        <a href="#{{ g.anchor }}" style="font-family:var(--font-sans);font-size:15px;font-weight:500;color:var(--ink-black);text-decoration:none" style-hover="color:var(--ink-400)">{{ g.nombre }}</a>
+      </sc-for>
+    </nav>
+    <a href="#mapa" style="flex:0 0 auto;margin:0 4px 0 auto;display:inline-flex;align-items:center;gap:8px;font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:10px 16px;background:var(--ink-400);color:var(--paper-0);border:2px solid var(--ink-black);border-radius:999px;box-shadow:var(--shadow-sticker);text-decoration:none;white-space:nowrap" style-hover="background:var(--ink-500);color:var(--paper-0)">El mapa ↓</a>
+  </div>
+</header>
+
+<main>
+  <section id="portada" data-screen-label="01 Portada" style="background:var(--sun-400);border-bottom:2.5px solid var(--ink-black);scroll-margin-top:calc(var(--hdr, 100px) + 16px)">
+    <div style="max-width:1200px;margin:0 auto;padding:48px 28px 64px">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;font-family:var(--font-banner-brand);font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-deep)">
+        <span>Vol. 01 · Invierno 2026</span>
+        <span>Monterrey, Nuevo León</span>
+        <span>Una guía de NO MAD CORNER</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 40px;margin-top:32px">
+        <h1 style="margin:0;padding-bottom:.4em;flex:0 1 auto;font-weight:400;font-size:clamp(96px,18vw,236px);line-height:.84;letter-spacing:-.02em;text-transform:uppercase">
+          <span style="position:relative;display:block">
+            <span aria-hidden="true" style="font-family:var(--font-display-shade-r);color:var(--ink-deep)">Guia</span>
+            <span style="position:absolute;left:0;top:0;font-family:var(--font-display);color:var(--ink-400)">Guia</span>
+          </span>
+          <span style="position:relative;display:block">
+            <span aria-hidden="true" style="font-family:var(--font-display-shade-r);color:var(--ink-deep)">CRTQ</span>
+            <span style="position:absolute;left:0;top:0;font-family:var(--font-display);color:var(--ink-400)">CRTQ</span>
+          </span>
+        </h1>
+        <div style="flex:0 0 auto;width:clamp(120px,17vw,210px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:3px solid var(--ink-black);box-shadow:var(--shadow-sticker-lg);transform:rotate(-8deg);background:var(--sun-400);margin-bottom:12px">
+          <img src="assets/logo-sticker.png" alt="NO MAD CORNER" style="width:100%;height:100%;display:block;transform:scale(1.14)">
+        </div>
+      </div>
+      <p style="margin:0;max-width:900px;font-family:var(--font-serif-display);font-style:italic;font-size:clamp(30px,4.4vw,56px);line-height:1.02;color:var(--ink-deep)">Los lugares a los que volvemos.</p>
+      <div style="height:2.5px;background:var(--ink-black);margin:40px 0 32px"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start">
+        <div style="flex:1 1 380px;min-width:0">
+          <p style="margin:0;max-width:560px;font-family:var(--font-serif);font-size:21px;line-height:1.5;color:var(--ink-deep);text-wrap:pretty">Una guía de comida de Monterrey, hecha por NO MAD CORNER. Taquerías de banqueta, asadores de leña, cafés de barrio y cantinas de las de antes — elegidos por lo que hay detrás del plato: las manos, la memoria, el lugar.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px">
+            <a href="#mapa" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:13px 22px;background:var(--ink-400);color:var(--paper-0);border:2px solid var(--ink-black);border-radius:999px;box-shadow:var(--shadow-sticker);text-decoration:none" style-hover="background:var(--ink-500);color:var(--paper-0)">Abrir el mapa →</a>
+            <a href="#como-elegimos" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:13px 22px;background:var(--paper-0);color:var(--ink-deep);border:2px solid var(--ink-black);border-radius:999px;box-shadow:var(--shadow-sticker);text-decoration:none" style-hover="background:var(--sun-200);color:var(--ink-deep)">Cómo elegimos</a>
+          </div>
+        </div>
+        <div style="flex:1 1 380px;min-width:0">
+          <div style="padding-bottom:10px;border-bottom:2px solid var(--ink-black);font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-deep)">En esta edición</div>
+          <sc-for list="{{ grupos }}" as="g" hint-placeholder-count="4">
+            <a href="#{{ g.anchor }}" style="display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:baseline;gap:12px;padding:14px 6px;border-bottom:1.5px dashed var(--ink-black);text-decoration:none;color:var(--ink-deep)" style-hover="background:var(--sun-300);color:var(--ink-deep)">
+              <span style="font-family:var(--font-mono);font-size:13px">{{ g.num }}</span>
+              <span style="font-family:var(--font-display);font-size:30px;line-height:1;text-transform:uppercase">{{ g.nombre }}</span>
+              <span style="font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap">{{ g.cuenta }} →</span>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-elegimos" data-screen-label="02 Cómo elegimos" style="background:var(--paper-50);border-bottom:2.5px solid var(--ink-black);padding:88px 0;scroll-margin-top:calc(var(--hdr, 100px) + 16px)">
+    <div style="max-width:1200px;margin:0 auto;padding:0 28px">
+      <div style="font-family:var(--font-banner-brand);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-400)">Nº 01 — Cómo elegimos</div>
+      <div style="display:flex;flex-wrap:wrap;gap:40px 72px;margin-top:20px;align-items:flex-start">
+        <h2 style="flex:1 1 340px;margin:0;font-family:var(--font-display);font-weight:400;font-size:clamp(56px,8vw,104px);line-height:.9;letter-spacing:-.02em;text-transform:uppercase;color:var(--ink-deep)">Manos,<br><span style="font-family:var(--font-serif-display);font-style:italic;text-transform:none;letter-spacing:-.01em;color:var(--ink-400)">memoria,</span><br>lugar.</h2>
+        <div style="flex:1.3 1 420px;min-width:0">
+          <p style="margin:0;font-family:var(--font-serif);font-size:21px;line-height:1.55;color:var(--ink-black);text-wrap:pretty">No es un ranking. No hay estrellas, puntajes ni “los diez mejores”. Es una lista corta de los lugares a los que volvemos, y a los que llevaríamos a cualquiera que llega a Monterrey por primera vez.</p>
+          <p style="margin:18px 0 0;font-family:var(--font-serif);font-size:21px;line-height:1.55;color:var(--ink-black);text-wrap:pretty">Cada uno entró por las mismas tres razones:</p>
+          <div style="margin-top:24px;border-top:2px solid var(--ink-black)">
+            <div style="display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1.5px dashed var(--ink-black)">
+              <span style="font-family:var(--font-display);font-size:44px;line-height:.9;color:var(--ink-400)">01</span>
+              <div>
+                <div style="font-family:var(--font-banner-brand);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-deep)">Las manos</div>
+                <div style="margin-top:4px;font-family:var(--font-serif);font-size:18px;line-height:1.5;color:var(--ink-black)">Alguien cocina ahí todos los días, y sabemos cómo se llama.</div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1.5px dashed var(--ink-black)">
+              <span style="font-family:var(--font-display);font-size:44px;line-height:.9;color:var(--ink-400)">02</span>
+              <div>
+                <div style="font-family:var(--font-banner-brand);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-deep)">La memoria</div>
+                <div style="margin-top:4px;font-family:var(--font-serif);font-size:18px;line-height:1.5;color:var(--ink-black)">Lleva años haciendo lo mismo, y cada año un poco mejor.</div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1.5px dashed var(--ink-black)">
+              <span style="font-family:var(--font-display);font-size:44px;line-height:.9;color:var(--ink-400)">03</span>
+              <div>
+                <div style="font-family:var(--font-banner-brand);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-deep)">El lugar</div>
+                <div style="margin-top:4px;font-family:var(--font-serif);font-size:18px;line-height:1.5;color:var(--ink-black)">No podría existir en otra ciudad.</div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:28px;font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-muted)">— NO MAD CORNER · Monterrey, invierno 2026</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mapa" data-screen-label="03 El mapa" style="background:var(--ink-400);border-bottom:2.5px solid var(--ink-black);padding:80px 0 72px;scroll-margin-top:calc(var(--hdr, 100px) + 16px)">
+    <div style="max-width:1200px;margin:0 auto;padding:0 28px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px">
+        <div>
+          <div style="font-family:var(--font-banner-brand);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--sun-400)">Nº 02 — El mapa</div>
+          <h2 style="margin:10px 0 0;font-family:var(--font-display);font-weight:400;font-size:clamp(52px,8vw,100px);line-height:.9;letter-spacing:-.02em;text-transform:uppercase;color:var(--paper-0)">De esquina<br>a esquina.</h2>
+        </div>
+        <p style="margin:0;max-width:400px;font-family:var(--font-serif);font-size:20px;line-height:1.5;color:var(--paper-0);text-wrap:pretty">Toca un punto para ver el lugar. Desde ahí, la reseña completa está a un clic.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin:36px 0 20px">
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="5">
+          <button onClick="{{ c.onClick }}" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:9px 16px;border-radius:999px;border:2px solid var(--ink-black);cursor:pointer;background:{{ c.bg }};color:{{ c.fg }};box-shadow:{{ c.sombra }}">
+            <sc-if value="{{ c.punto }}" hint-placeholder-val="{{ false }}"><span style="width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink-black);background:{{ c.punto }}"></span></sc-if>
+            <span>{{ c.label }}</span>
+            <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:0;opacity:.75">{{ c.count }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:row-reverse;flex-wrap:wrap;gap:24px;align-items:stretch">
+        <div style="flex:1 1 560px;min-width:0;position:relative;height:clamp(440px,64vh,660px);border:2.5px solid var(--ink-black);box-shadow:var(--shadow-sticker-lg);background:var(--paper-100);overflow:hidden">
+          <iframe ref="{{ mapRef }}" data-crtq-map="1" src="Mapa%20CRTQ.html" title="Mapa de GUIA CRTQ" style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block"></iframe>
+        </div>
+        <div style="flex:1 1 320px;min-width:0;height:clamp(440px,64vh,660px);display:flex;flex-direction:column;background:var(--paper-0);border:2.5px solid var(--ink-black);box-shadow:var(--shadow-sticker-lg)">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 16px;border-bottom:2px solid var(--ink-black);font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-deep)">
+            <span>{{ listaTitulo }}</span>
+            <span style="font-family:var(--font-mono);letter-spacing:0">{{ listaCuenta }}</span>
+          </div>
+          <div ref="{{ listRef }}" style="flex:1 1 auto;min-height:0;overflow:auto;position:relative">
+            <sc-for list="{{ lista }}" as="l" hint-placeholder-count="8">
+              <div id="fila-{{ l.id }}" onClick="{{ l.onClick }}" onMouseEnter="{{ l.onEnter }}" onMouseLeave="{{ l.onLeave }}" style="display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;border-bottom:1.5px dashed var(--color-rule);cursor:pointer;background:{{ l.fondo }}">
+                <span style="width:36px;height:36px;border-radius:50%;background:{{ l.hex }};color:var(--paper-0);border:2px solid var(--ink-black);box-shadow:var(--shadow-sticker);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:15px;line-height:1;transform:rotate(-6deg)">{{ l.n }}</span>
+                <span style="display:block;min-width:0">
+                  <span style="display:block;font-family:var(--font-serif-display);font-size:20px;line-height:1.1;color:var(--ink-deep)">{{ l.nombre }}</span>
+                  <span style="display:block;margin-top:4px;font-family:var(--font-banner-brand);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-muted)">{{ l.meta }}</span>
+                </span>
+                <a href="#{{ l.anchor }}" style="font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-400);text-decoration:none;white-space:nowrap" style-hover="color:var(--ink-500)">Leer →</a>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;font-family:var(--font-mono);font-size:12px;color:var(--paper-0)">
+        <span>PRECIO POR PERSONA</span><span>$ — menos de $250</span><span>$$ — $250 a $600</span><span>$$$ — más de $600 MXN</span>
+      </div>
+    </div>
+  </section>
+
+  <sc-for list="{{ grupos }}" as="g" hint-placeholder-count="4">
+    <section id="{{ g.anchor }}" data-screen-label="{{ g.screen }}" style="border-bottom:2.5px solid var(--ink-black);scroll-margin-top:calc(var(--hdr, 100px) + 16px)">
+      <div style="background:var(--sun-400);border-bottom:2.5px solid var(--ink-black);padding:72px 0 64px">
+        <div style="max-width:1200px;margin:0 auto;padding:0 28px">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:28px 44px">
+            <div style="flex:0 0 auto">
+              <x-import component-from-global-scope="NOMADCORNER_63bb81.Stamp" color="{{ g.stamp }}" rotate="{{ g.giro }}" size="{{ 150 }}" hint-size="150px,150px"><span style="display:block">Guia CRTQ</span><span style="display:block;margin:6px 0 4px;font-family:var(--font-display);font-size:36px;line-height:1;letter-spacing:0">{{ g.numCorto }}</span><span style="display:block">MTY · 2026</span></x-import>
+            </div>
+            <div style="flex:1 1 420px;min-width:0">
+              <div style="font-family:var(--font-banner-brand);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-deep)">{{ g.eyebrow }}</div>
+              <h2 style="margin:10px 0 0;font-family:var(--font-display);font-weight:400;font-size:clamp(44px,10vw,136px);line-height:.86;letter-spacing:-.02em;text-transform:uppercase;color:var(--ink-deep);overflow-wrap:break-word">{{ g.nombre }}</h2>
+              <p style="margin:16px 0 0;font-family:var(--font-serif-display);font-style:italic;font-size:clamp(24px,3vw,38px);line-height:1.12;color:var(--ink-deep)">{{ g.lema }}</p>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:32px 48px;margin-top:40px;align-items:flex-start">
+            <p style="flex:1 1 360px;max-width:560px;margin:0;font-family:var(--font-serif);font-size:20px;line-height:1.55;color:var(--ink-deep);text-wrap:pretty">{{ g.intro }}</p>
+            <sc-if value="{{ postales }}" hint-placeholder-val="{{ true }}">
+              <div style="flex:1 1 480px;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px">
+                <sc-for list="{{ g.lugares }}" as="p" hint-placeholder-count="2">
+                  <a href="#{{ p.anchor }}" style="display:block;text-decoration:none;color:inherit;transition:transform 220ms var(--ease-out)" style-hover="transform:translate(-2px,-3px)">
+                    <x-import component-from-global-scope="NOMADCORNER_63bb81.CityCard" code="{{ p.codigo }}" name="{{ p.nombre }}" country="{{ p.cocina }}" temp="{{ p.n }}" weather="{{ p.tarjetaMeta }}" stat1="{{ p.stat1 }}" stat2="{{ p.stat2 }}" accent="{{ p.acento }}" hint-size="100%,300px"></x-import>
+                  </a>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:var(--paper-50);padding:0 0 96px">
+        <div style="max-width:1200px;margin:0 auto;padding:0 28px">
+          <sc-for list="{{ g.lugares }}" as="p" hint-placeholder-count="2">
+            <article id="{{ p.anchor }}" data-screen-label="{{ p.screen }}" style="padding-top:28px;margin-top:80px;border-top:2.5px solid var(--ink-black);scroll-margin-top:calc(var(--hdr, 100px) + 16px)">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-deep)">
+                <span style="padding:4px 10px;background:{{ p.hex }};color:var(--paper-0);border:2px solid var(--ink-black);box-shadow:var(--shadow-sticker)">N° {{ p.n }}</span>
+                <span>{{ p.cat }}</span><span style="opacity:.45">·</span><span>{{ p.barrio }}</span><span style="opacity:.45">·</span><span>Desde {{ p.desde }}</span>
+              </div>
+              <h3 style="margin:20px 0 0;font-family:var(--font-display);font-weight:400;font-size:clamp(40px,8vw,112px);line-height:.88;letter-spacing:-.015em;text-transform:uppercase;color:var(--ink-deep);text-wrap:balance;overflow-wrap:break-word">{{ p.nombre }}</h3>
+              <p style="margin:18px 0 0;max-width:860px;font-family:var(--font-serif-display);font-size:clamp(22px,2.6vw,32px);line-height:1.2;color:var(--ink-deep);text-wrap:balance">{{ p.deck }}</p>
+
+              <div style="display:flex;flex-direction:{{ p.dir }};flex-wrap:wrap;gap:44px 64px;margin-top:44px;align-items:flex-start">
+                <figure style="flex:1 1 360px;min-width:0;margin:0">
+                  <div style="position:relative;aspect-ratio:4/5;border:2.5px solid var(--ink-black);box-shadow:var(--shadow-sticker-lg);background:var(--paper-100)">
+                    <image-slot id="foto-{{ p.id }}" shape="rect" placeholder="{{ p.fotoTexto }}" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
+                    <div aria-hidden="true" style="position:absolute;top:-24px;right:-20px;z-index:2;width:88px;height:88px;border-radius:50%;background:{{ p.hex }};color:var(--paper-0);border:2.5px solid var(--ink-black);box-shadow:var(--shadow-sticker);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(8deg);pointer-events:none">
+                      <span style="font-family:var(--font-banner-brand);font-size:10px;letter-spacing:.2em">N°</span>
+                      <span style="font-family:var(--font-display);font-size:32px;line-height:1">{{ p.n }}</span>
+                    </div>
+                  </div>
+                  <figcaption style="margin-top:14px;font-family:var(--font-mono);font-size:12px;color:var(--ink-muted)">FOTO · {{ p.foto }}</figcaption>
+                </figure>
+
+                <div style="flex:1.3 1 440px;min-width:0">
+                  <p style="margin:0;font-family:var(--font-serif);font-size:19px;line-height:1.62;color:var(--ink-black);text-wrap:pretty"><span style="float:left;margin:8px 12px 0 -2px;font-family:var(--font-display);font-size:88px;line-height:.76;color:{{ p.hex }}">{{ p.capital }}</span>{{ p.primero }}</p>
+                  <sc-for list="{{ p.resto }}" as="par" hint-placeholder-count="1">
+                    <p style="margin:18px 0 0;font-family:var(--font-serif);font-size:19px;line-height:1.62;color:var(--ink-black);text-wrap:pretty">{{ par }}</p>
+                  </sc-for>
+
+                  <div style="clear:both;margin-top:32px;padding-top:22px;border-top:2px dashed var(--ink-black)">
+                    <span style="display:inline-block;padding:4px 10px;font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.18em;text-transform:uppercase;background:var(--sun-400);color:var(--ink-deep);border:1.5px solid var(--ink-black)">Por qué volvemos</span>
+                    <p style="margin:14px 0 0;font-family:var(--font-serif-display);font-size:clamp(24px,2.4vw,30px);line-height:1.2;color:var(--ink-deep);text-wrap:pretty">{{ p.porque }}</p>
+                  </div>
+
+                  <blockquote style="margin:36px 0 0;padding:0">
+                    <p style="margin:0;font-family:var(--font-serif-display);font-style:italic;font-size:clamp(26px,3vw,38px);line-height:1.12;color:var(--ink-400);text-wrap:balance">“{{ p.cita }}”</p>
+                    <footer style="margin-top:12px;font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted)">— {{ p.quien }}</footer>
+                  </blockquote>
+
+                  <div style="display:flex;flex-wrap:wrap;gap:20px;margin-top:40px;align-items:stretch">
+                    <div style="flex:1 1 260px;min-width:0;padding:18px 18px 14px;background:var(--paper-0);border:2px solid var(--ink-black);box-shadow:var(--shadow-sticker);font-family:var(--font-mono);font-size:13px;color:var(--ink-black)">
+                      <div style="display:flex;justify-content:space-between;gap:12px;font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-deep)"><span>La comanda</span><span>N° {{ p.n }}</span></div>
+                      <div style="margin-top:4px;font-family:var(--font-serif);font-style:italic;font-size:14px;color:var(--ink-muted)">Lo que pedimos, siempre.</div>
+                      <div style="border-top:1.5px dashed var(--ink-black);margin:12px 0 4px"></div>
+                      <sc-for list="{{ p.comanda }}" as="c" hint-placeholder-count="3">
+                        <div style="display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;padding:7px 0;align-items:baseline">
+                          <span style="color:var(--ink-400)">{{ c.cant }}</span><span>{{ c.plato }}</span><span>{{ c.precio }}</span>
+                        </div>
+                      </sc-for>
+                      <div style="border-top:1.5px dashed var(--ink-black);margin:6px 0 10px"></div>
+                      <div style="text-align:center;font-family:var(--font-banner-brand);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-muted)">Gracias por su visita</div>
+                    </div>
+                    <div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:20px">
+                      <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;align-items:baseline">
+                        <span style="font-family:var(--font-banner-brand);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted)">Dónde</span><span style="font-family:var(--font-sans);font-size:15px;line-height:1.35;color:var(--ink-black)">{{ p.direccion }}</span>
+                        <span style="font-family:var(--font-banner-brand);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted)">Cuándo</span><span style="font-family:var(--font-sans);font-size:15px;line-height:1.35;color:var(--ink-black)">{{ p.horario }}</span>
+                        <span style="font-family:var(--font-banner-brand);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted)">Cuánto</span><span style="font-family:var(--font-sans);font-size:15px;line-height:1.35;color:var(--ink-black)">{{ p.precio }} · {{ p.precioTexto }}</span>
+                        <span style="font-family:var(--font-banner-brand);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted)">Pago</span><span style="font-family:var(--font-sans);font-size:15px;line-height:1.35;color:var(--ink-black)">{{ p.pago }}</span>
+                      </div>
+                      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:auto">
+                        <button onClick="{{ p.verEnMapa }}" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:11px 16px;background:var(--ink-400);color:var(--paper-0);border:2px solid var(--ink-black);border-radius:999px;box-shadow:var(--shadow-sticker);cursor:pointer" style-hover="background:var(--ink-500)" style-active="transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(42,26,6,.9)">Ver en el mapa ↑</button>
+                        <a href="{{ p.mapsUrl }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-banner-brand);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:11px 16px;background:var(--paper-0);color:var(--ink-deep);border:2px solid var(--ink-black);border-radius:999px;box-shadow:var(--shadow-sticker);text-decoration:none" style-hover="background:var(--sun-200);color:var(--ink-deep)">Cómo llegar ↗</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+  </sc-for>
+
+  <section data-screen-label="Fin" style="background:var(--paper-50);padding:96px 28px">
+    <div style="max-width:720px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center">
+      <div style="width:108px;height:108px;border-radius:50%;overflow:hidden;border:2.5px solid var(--ink-black);box-shadow:var(--shadow-sticker-lg);transform:rotate(6deg);background:var(--sun-400)">
+        <img src="assets/logo-sticker.png" alt="NO MAD CORNER" style="width:100%;height:100%;display:block;transform:scale(1.14)">
+      </div>
+      <div style="margin-top:8px;font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-400)">Fin de la edición</div>
+      <div style="font-family:var(--font-display);font-size:clamp(44px,6vw,72px);line-height:.92;text-transform:uppercase;color:var(--ink-deep)">Guia CRTQ<br>Nº 01</div>
+      <p style="margin:0;font-family:var(--font-serif);font-style:italic;font-size:19px;line-height:1.5;color:var(--ink-muted)">Monterrey, invierno 2026. Una publicación de NO MAD CORNER.</p>
+      <a href="#mapa" style="margin-top:6px;display:inline-flex;align-items:center;gap:8px;font-family:var(--font-banner-brand);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:12px 20px;background:var(--paper-0);color:var(--ink-deep);border:2px solid var(--ink-black);border-radius:999px;box-shadow:var(--shadow-sticker);text-decoration:none" style-hover="background:var(--sun-200);color:var(--ink-deep)">↑ Volver al mapa</a>
+    </div>
+  </section>
+</main>
+
+<x-import component-from-global-scope="NOMADCORNER_63bb81.Footer" hint-size="100%,340px"></x-import>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;agruparPor&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Categoría&quot;,&quot;Momento del día&quot;,&quot;Barrio&quot;],&quot;default&quot;:&quot;Categoría&quot;,&quot;tsType&quot;:&quot;'Categoría' | 'Momento del día' | 'Barrio'&quot;,&quot;section&quot;:&quot;Estructura&quot;},&quot;postales&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Estructura&quot;},&quot;estiloMapa&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Papel&quot;,&quot;Sol&quot;,&quot;Color&quot;],&quot;default&quot;:&quot;Papel&quot;,&quot;tsType&quot;:&quot;'Papel' | 'Sol' | 'Color'&quot;,&quot;section&quot;:&quot;Mapa&quot;}}">
+class Component extends DCLogic {
+  state = { listo: !!window.GUIA_CRTQ, filtro: 'todos', activo: null, hover: null };
+  mapRef = React.createRef();
+  listRef = React.createRef();
+  headerRef = React.createRef();
+
+  componentDidMount() {
+    if (!this.state.listo) {
+      this._poll = setInterval(() => {
+        if (window.GUIA_CRTQ) { clearInterval(this._poll); this.setState({ listo: true }, () => this.syncMapa()); }
+      }, 50);
+    }
+    this._onMsg = (e) => {
+      const d = e.data;
+      if (!d || typeof d !== 'object' || typeof d.type !== 'string' || d.type.indexOf('crtq:') !== 0) return;
+      if (d.type === 'crtq:ready') this.syncMapa();
+      else if (d.type === 'crtq:select') { this.setState({ activo: d.id }); this.scrollLista(d.id); }
+      else if (d.type === 'crtq:open') this.irA('lugar-' + d.id);
+    };
+    window.addEventListener('message', this._onMsg);
+    const medir = () => {
+      const h = document.querySelector('header[data-screen-label="00 Cabecera"]');
+      const w = document.querySelector('[data-crtq-page]');
+      if (h && w && h.offsetHeight) w.style.setProperty('--hdr', h.offsetHeight + 'px');
+    };
+    this._medir = medir;
+    requestAnimationFrame(medir);
+    medir();
+    if (window.ResizeObserver) {
+      this._ro = new ResizeObserver(medir);
+      const h = document.querySelector('header[data-screen-label="00 Cabecera"]');
+      if (h) this._ro.observe(h);
+    }
+    window.addEventListener('resize', medir);
+    this._onClick = (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+      const id = a.getAttribute('href').slice(1);
+      if (!id || !document.getElementById(id)) return;
+      e.preventDefault();
+      medir();
+      this.irA(id);
+    };
+    document.addEventListener('click', this._onClick);
+    this.syncMapa();
+  }
+
+  componentWillUnmount() {
+    clearInterval(this._poll);
+    window.removeEventListener('message', this._onMsg);
+    if (this._ro) this._ro.disconnect();
+    window.removeEventListener('resize', this._medir);
+    document.removeEventListener('click', this._onClick);
+  }
+
+  componentDidUpdate(prev) {
+    if (prev.agruparPor !== this.props.agruparPor) this.setState({ filtro: 'todos' }, () => this.syncMapa());
+    else if (prev.estiloMapa !== this.props.estiloMapa) this.syncMapa();
+  }
+
+  modo() {
+    const m = this.props.agruparPor ?? 'Categoría';
+    return m === 'Barrio' ? 'zona' : m === 'Momento del día' ? 'momento' : 'categoria';
+  }
+
+  post(msg) {
+    const f = this.mapRef.current || document.querySelector('iframe[data-crtq-map]');
+    if (f && f.contentWindow) f.contentWindow.postMessage(msg, '*');
+  }
+
+  syncMapa() {
+    this.post({ type: 'crtq:style', style: this.props.estiloMapa ?? 'Papel' });
+    this.post({ type: 'crtq:filter', ids: this.idsVisibles() });
+  }
+
+  irA(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const hEl = document.querySelector('header[data-screen-label="00 Cabecera"]');
+    const hdr = hEl ? hEl.offsetHeight : 100;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - hdr - 16, behavior: 'smooth' });
+  }
+
+  scrollLista(id) {
+    const c = this.listRef.current, r = document.getElementById('fila-' + id);
+    if (c && r) c.scrollTo({ top: Math.max(0, r.offsetTop - 12), behavior: 'smooth' });
+  }
+
+  filtrar(id) {
+    this.setState({ filtro: id }, () => this.post({ type: 'crtq:filter', ids: this.idsVisibles() }));
+  }
+
+  enfocar(id) {
+    this.setState({ activo: id });
+    this.post({ type: 'crtq:focus', id });
+  }
+
+  verEnMapa(id) {
+    const go = () => { this.irA('mapa'); this.enfocar(id); setTimeout(() => this.scrollLista(id), 60); };
+    const vis = this.idsVisibles();
+    if (vis && vis.indexOf(id) === -1) {
+      this.setState({ filtro: 'todos' }, () => { this.post({ type: 'crtq:filter', ids: null }); setTimeout(go, 60); });
+    } else go();
+  }
+
+  lugares() {
+    const G = window.GUIA_CRTQ;
+    if (!G) return [];
+    const cats = {};
+    G.categorias.forEach(c => { cats[c.id] = c; });
+    return G.lugares.map((p, i) => {
+      const c = cats[p.categoria] || {};
+      const n = String(i + 1).padStart(2, '0');
+      const cuerpo = p.cuerpo && p.cuerpo.length ? p.cuerpo : [''];
+      return Object.assign({}, p, {
+        n,
+        cat: c.nombre || '',
+        hex: c.hex || '#D8501A',
+        anchor: 'lugar-' + p.id,
+        screen: 'N° ' + n + ' ' + p.nombre,
+        capital: cuerpo[0].charAt(0),
+        primero: cuerpo[0].slice(1),
+        resto: cuerpo.slice(1),
+        precioTexto: (G.precios || {})[p.precio] || '',
+        comanda: (p.comanda || []).map(r => ({ cant: r[0], plato: r[1], precio: r[2] })),
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lng,
+        stat1: { v: p.precio, l: 'Precio' },
+        stat2: { v: p.desde, l: 'Desde' },
+        tarjetaMeta: p.barrio + ' · ' + String(p.horario || '').split('·')[0].trim(),
+        fotoTexto: 'Foto · ' + p.foto,
+        verEnMapa: () => this.verEnMapa(p.id)
+      });
+    });
+  }
+
+  grupos() {
+    const G = window.GUIA_CRTQ;
+    if (!G) return [];
+    const modo = this.modo();
+    const fuente = (modo === 'zona' ? G.zonas : modo === 'momento' ? G.momentos : G.categorias) || [];
+    const todos = this.lugares();
+    const stamps = ['ink', 'green', 'blue', 'pink'];
+    const palabras = ['uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'];
+    return fuente
+      .map(g => ({ g, ls: todos.filter(p => p[modo] === g.id) }))
+      .filter(x => x.ls.length)
+      .map((x, i) => {
+        const g = x.g, ls = x.ls;
+        const num = String(i + 3).padStart(2, '0');
+        const cuenta = ls.length + (ls.length === 1 ? ' lugar' : ' lugares');
+        return Object.assign({}, g, {
+          num: 'Nº ' + num,
+          numCorto: num,
+          anchor: 'cap-' + g.id,
+          screen: String(i + 4).padStart(2, '0') + ' ' + g.nombre,
+          eyebrow: 'Nº ' + num + ' — Capítulo ' + (palabras[i] || i + 1) + ' · ' + cuenta,
+          cuenta,
+          stamp: g.stamp || stamps[i % 4],
+          giro: [-8, 6, -4, 7][i % 4],
+          punto: modo === 'categoria' ? g.hex : null,
+          lugares: ls.map((p, j) => Object.assign({}, p, { dir: j % 2 ? 'row-reverse' : 'row', acento: j % 2 ? 'sun' : 'ink' }))
+        });
+      });
+  }
+
+  idsVisibles() {
+    if (this.state.filtro === 'todos') return null;
+    const g = this.grupos().find(x => x.id === this.state.filtro);
+    return g ? g.lugares.map(p => p.id) : null;
+  }
+
+  renderVals() {
+    const grupos = this.grupos();
+    const todos = this.lugares();
+    const { filtro, activo, hover } = this.state;
+    const chips = [{ id: 'todos', label: 'Todos', count: todos.length, punto: null }]
+      .concat(grupos.map(g => ({ id: g.id, label: g.nombre, count: g.lugares.length, punto: g.punto })))
+      .map(c => {
+        const on = c.id === filtro;
+        return Object.assign({}, c, {
+          bg: on ? 'var(--ink-deep)' : 'var(--paper-0)',
+          fg: on ? 'var(--sun-400)' : 'var(--ink-deep)',
+          sombra: on ? 'none' : 'var(--shadow-sticker)',
+          onClick: () => this.filtrar(c.id)
+        });
+      });
+    const vis = this.idsVisibles();
+    const lista = todos.filter(p => !vis || vis.indexOf(p.id) !== -1).map(p => ({
+      id: p.id, n: p.n, nombre: p.nombre, hex: p.hex, anchor: p.anchor,
+      meta: [p.cat, p.barrio, p.precio].join(' · '),
+      fondo: p.id === activo ? 'var(--sun-200)' : p.id === hover ? 'var(--paper-50)' : 'transparent',
+      onClick: () => this.enfocar(p.id),
+      onEnter: () => { this.setState({ hover: p.id }); this.post({ type: 'crtq:hover', id: p.id }); },
+      onLeave: () => { this.setState({ hover: null }); this.post({ type: 'crtq:hover', id: null }); }
+    }));
+    const fg = grupos.find(g => g.id === filtro);
+    return {
+      grupos, chips, lista,
+      mapRef: this.mapRef,
+      listRef: this.listRef,
+      headerRef: this.headerRef,
+      postales: this.props.postales ?? true,
+      resumen: todos.length + ' lugares · ' + grupos.length + ' capítulos',
+      listaTitulo: fg ? fg.nombre : 'Todos los lugares',
+      listaCuenta: String(lista.length).padStart(2, '0') + ' / ' + String(todos.length).padStart(2, '0')
+    };
+  }
+}
+
+</script>
+</body>
+</html>
